@@ -11,5 +11,22 @@
     "region": "SC",
     "postalCode": "29681"
   },
-  "social": []
+  "social": [
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/dine.greenville"
+    },
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/DINE.greenville"
+    },
+    {
+      "label": "TikTok",
+      "url": "https://www.tiktok.com/@dine_greenville"
+    },
+    {
+      "label": "Threads",
+      "url": "https://www.threads.com/@dine.greenville"
+    }
+  ]
 }

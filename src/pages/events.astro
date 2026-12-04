@@ -4,13 +4,16 @@ import EventList from '../components/EventList.astro';
 import Newsletter from '../components/Newsletter.astro';
 import { getEvents } from '../lib/events';
 import { todayInGreenville } from '../lib/dates';
+import { event as eventSchema, abs } from '../lib/schema';
 
 const { upcoming, past } = await getEvents();
 const builtOn = todayInGreenville();
+const schema = upcoming.map((e) => eventSchema(e.data, abs('/events')));
 ---
 <BaseLayout
   title="Events in Greenville and the Upstate"
   description="Upcoming concerts, festivals, games and gatherings in Greenville, SC and the Upstate, picked by the editors of DINE and VINE."
+  schema={schema}
 >
   <header class="page-head">
     <div class="container narrow">

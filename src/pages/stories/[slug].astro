@@ -9,6 +9,10 @@ import AdSlot from '../../components/AdSlot.astro';
 import { getStories, isVisible, relatedTo, type Story } from '../../lib/content';
 import { formatDate, isRealDate } from '../../lib/dates';
 import { resolveImage } from '../../lib/images';
+import { isPreview } from '../../lib/env';
+import EventList from '../../components/EventList.astro';
+import { getEvents } from '../../lib/events';
+import { article, breadcrumbs, faqPage } from '../../lib/schema';
 
 export async function getStaticPaths() {
   const stories = (await getCollection('stories')).filter(isVisible);
@@ -26,8 +30,20 @@ const heroMeta = resolveImage(d.image);
 const ogImage = heroMeta ? (await getImage({ src: heroMeta, width: Math.min(1200, heroMeta.width), format: 'jpg' })).src : undefined;
 const isPortrait = heroMeta ? heroMeta.height > heroMeta.width * 1.1 : false;
 const brandHref = d.brand === 'DINE' ? '/dine' : '/vine';
+const path = `/stories/${story.id}`;
+
+// Upcoming events that point at this story (internal links both ways).
+const { upcoming } = await getEvents();
+const storyEvents = upcoming.filter((e) => e.data.story === story.id);
+
+const schema = [
+  article({ path, title: d.title, description: d.metaDescription || d.dek, image: ogImage, author: d.author,
+    date: d.date, updated: d.updated, section: d.section, sponsor: d.sponsored ? d.sponsor : undefined }),
+  breadcrumbs([{ name: 'Home', path: '/' }, { name: d.brand, path: brandHref }, { name: 'Stories', path: '/stories' }, { name: d.title, path }]),
+  faqPage(d.faq, path),
+];
 ---
-<BaseLayout title={d.seoTitle || d.title} description={d.metaDescription || d.dek} image={ogImage} type="article">
+<BaseLayout title={d.seoTitle || d.title} description={d.metaDescription || d.dek} image={ogImage} type="article" schema={schema}>
   <article class="story">
     <header class="container story__head">
       <nav aria-label="Breadcrumb" class="crumbs">
@@ -52,7 +68,7 @@ const brandHref = d.brand === 'DINE' ? '/dine' : '/vine';
         {isRealDate(d.date) ? <time datetime={d.date}>{formatDate(d.date)}</time> : <span>{d.date}</span>}
         {issue && <><span aria-hidden="true"> · </span><span>From <a href="/magazine">{issue.data.title}</a></span></>}
       </p>
-      {d.reviewNote && <p class="review-note" role="note">Editor note (preview only): {d.reviewNote}</p>}
+      {isPreview && d.reviewNote && <p class="review-note" role="note">Editor note (preview only): {d.reviewNote}</p>}
     </header>
 
     <figure class:list={['story__hero', { 'story__hero--portrait': isPortrait }]}>
@@ -103,6 +119,13 @@ const brandHref = d.brand === 'DINE' ? '/dine' : '/vine';
         <section class="faq" aria-labelledby="questions">
           <h2 id="questions">Common questions</h2>
           {d.faq.map((f) => (<div class="faq__item"><h3>{f.q}</h3><p>{f.a}</p></div>))}
+        </section>
+      )}
+
+      {storyEvents.length > 0 && (
+        <section class="story-events" aria-labelledby="story-events">
+          <h2 id="story-events">Upcoming event</h2>
+          <EventList events={storyEvents} />
         </section>
       )}
 
@@ -169,6 +192,7 @@ const brandHref = d.brand === 'DINE' ? '/dine' : '/vine';
   .gallery .credit { text-align: left; }
 
   .disclosure { padding: var(--space-s) var(--space-m); border: 1px solid var(--rule); background: var(--white); font-size: var(--step--1); color: var(--text-muted); }
+  .story-events h2 { font-size: var(--step-2); margin-bottom: var(--space-s); }
   .faq__item { margin-top: var(--space-m); }
   .faq__item h3 { font-size: var(--step-1); }
   .faq__item p { margin-top: var(--space-2xs); }

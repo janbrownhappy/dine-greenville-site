@@ -196,7 +196,7 @@ for (const f of [...list('content/guides', '.md'), ...list('content/pages', '.md
   if (parseError) { add(errors, f, '', parseError); continue; }
   const published = checkStatus(f, data);
   checkImage(f, 'image', data.image);
-  (data.images || []).forEach((p, n) => checkImage(f, 'images', p?.image));
+  (data.images || []).forEach((p) => checkImage(f, 'images', p?.image));
   checkSeo(f, data);
   if (published) {
     requireFields(f, data, ['title', 'metaDescription']);

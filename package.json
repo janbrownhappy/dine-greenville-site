@@ -5,10 +5,12 @@
   "scripts": {
     "dev": "node scripts/check-content.mjs --mode=preview && PUBLIC_SITE_ENV=preview astro dev",
     "check:content": "node scripts/check-content.mjs --mode=production",
-    "build": "node scripts/check-content.mjs --mode=production && astro check && astro build && node scripts/prune-images.mjs",
+    "build": "node scripts/check-content.mjs --mode=production && astro check && astro build && node scripts/check-html.mjs && node scripts/prune-images.mjs",
     "build:preview": "node scripts/check-content.mjs --mode=preview && astro check && PUBLIC_SITE_ENV=preview astro build && node scripts/prune-images.mjs",
     "preview": "astro preview",
-    "test:layout": "node tests/layout.cjs"
+    "test:layout": "BASE_URL=http://site.test node tests/layout.cjs",
+    "test:schema": "node tests/schema.cjs",
+    "test:links": "node tests/links.cjs"
   },
   "engines": {
     "node": ">=22.23.4"

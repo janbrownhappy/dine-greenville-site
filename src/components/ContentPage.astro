@@ -5,14 +5,17 @@ import { render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Img from './Img.astro';
 import { formatDate, isRealDate } from '../lib/dates';
+import { breadcrumbs, faqPage } from '../lib/schema';
 
 interface Props { page: CollectionEntry<'pages'> }
 const { page } = Astro.props;
 const d = page.data;
 const { Content } = await render(page);
 const [lead, ...more] = d.images;
+const path = `/${page.id}`;
+const schema = [breadcrumbs([{ name: 'Home', path: '/' }, { name: d.title, path }]), faqPage(d.faq, path)];
 ---
-<BaseLayout title={d.seoTitle || d.title} description={d.metaDescription || d.intro || d.title}>
+<BaseLayout title={d.seoTitle || d.title} description={d.metaDescription || d.intro || d.title} schema={schema}>
   <article class="cpage">
     <header class="container cpage__head">
       {d.label && <p class="label">{d.label}{d.status === 'draft' && <span class="draft-flag">Draft</span>}</p>}

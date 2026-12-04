@@ -7,6 +7,8 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import PreviewBanner from '../components/PreviewBanner.astro';
 import Analytics from '../components/Analytics.astro';
+import JsonLd from '../components/JsonLd.astro';
+import { graph, organization, website } from '../lib/schema';
 import { site } from '../site';
 
 interface Props {
@@ -15,9 +17,10 @@ interface Props {
   image?: string;           // social image path or URL
   noindex?: boolean;
   type?: 'website' | 'article';
+  schema?: unknown[];       // page-specific JSON-LD nodes; Organization and WebSite are always added
 }
 
-const { title, description, image = '/og-default.jpg', noindex = false, type = 'website' } = Astro.props;
+const { title, description, image = '/og-default.jpg', noindex = false, type = 'website', schema = [] } = Astro.props;
 const fullTitle = title === site.name ? title : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site).href;
 const ogImage = new URL(image, Astro.site).href;
@@ -45,6 +48,9 @@ const gsc = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;   // 
     <meta name="twitter:card" content="summary_large_image" />
 
     {gsc && !isPreview && <meta name="google-site-verification" content={gsc} />}
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} stories`} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <JsonLd data={graph([organization(), website(), ...schema])} />
     <Analytics />
     <slot name="head" />
   </head>

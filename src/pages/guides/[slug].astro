@@ -9,6 +9,7 @@ import Img from '../../components/Img.astro';
 import Newsletter from '../../components/Newsletter.astro';
 import { isVisible } from '../../lib/content';
 import { formatDate, isRealDate } from '../../lib/dates';
+import { breadcrumbs, faqPage, localBusiness } from '../../lib/schema';
 
 export async function getStaticPaths() {
   return (await getCollection('guides')).filter(isVisible).map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
@@ -20,10 +21,17 @@ const { Content } = await render(guide);
 const ad = d.sponsor ? await getEntry('advertisers', d.sponsor) : undefined;
 const sponsor = ad && isVisible(ad) && ad.data.webPlacementApproved && ad.data.placements.includes('guide-sponsor') ? ad : undefined;
 
+const path = `/guides/${guide.id}`;
+const schema = [
+  breadcrumbs([{ name: 'Home', path: '/' }, { name: 'Guides', path: '/guides' }, { name: d.title, path }]),
+  faqPage(d.faq, path),
+  ...d.places.map((p) => localBusiness(p, d.brand === 'DINE')),
+];
+
 const maps = (p: { name: string; address: string }) =>
   `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name}, ${p.address}`)}`;
 ---
-<BaseLayout title={d.seoTitle || d.title} description={d.metaDescription || d.dek || d.title}>
+<BaseLayout title={d.seoTitle || d.title} description={d.metaDescription || d.dek || d.title} schema={schema}>
   <article class="guide">
     <header class="container guide__head">
       <p class="label">{d.brand} guide{d.status === 'draft' && <span class="draft-flag">Draft</span>}</p>

@@ -1,0 +1,25 @@
+# 301 map from the old Lovable site (crawled 2026-12-04) to the new site.
+# Cloudflare Pages reads this file. Old blog post links use ?blogPost=..., which this
+# file cannot match; functions/blog.js handles /blog and its query strings.
+# The bare domain (dine-greenville.info -> www) is a Cloudflare redirect rule, not this file.
+
+/chefs                 /dine               301
+/recipes               /dine               301
+/recipes/submit        /contact            301
+/kitchen               /dine               301
+/kitchen/appliances    /dine               301
+/kitchen/gadgets       /dine               301
+/kitchen/cleanup       /dine               301
+/news                  /stories            301
+/photos                /stories            301
+/advertising           /advertise          301
+/subscription          /#newsletter        301
+/archive               /magazine           301
+/current-issue         /magazine           301
+/privacy-policy        /privacy            301
+/locate                /pickup-locations   301
+/best-of               /guides             301
+/best-of/*             /guides             301
+/dine-madness          /                   301
+/instagram             https://www.instagram.com/dine.greenville   301
+/auth                  /                   301
