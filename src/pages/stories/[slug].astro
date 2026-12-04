@@ -72,7 +72,7 @@ const schema = [
     </header>
 
     <figure class:list={['story__hero', { 'story__hero--portrait': isPortrait }]}>
-      <Img src={d.image} alt={d.imageAlt} priority
+      <Img src={d.image} alt={d.imageAlt} priority natural={isPortrait ? { maxW: '560px', maxH: '85vh' } : { maxH: '85vh' }}
         sizes={isPortrait ? '(min-width: 60rem) 560px, 92vw' : '(min-width: 75rem) 1160px, 100vw'}
         widths={[400, 640, 900, 1200, 1600, 2000]} />
       {d.imageCredit && <figcaption class="credit">Photo: {d.imageCredit}</figcaption>}
@@ -105,7 +105,7 @@ const schema = [
           <div class="gallery__grid">
             {d.gallery.map((g) => (
               <figure>
-                <Img src={g.image} alt={g.alt} sizes="(min-width: 48rem) 340px, 92vw" widths={[360, 540, 720]} />
+                <Img src={g.image} alt={g.alt} natural sizes="(min-width: 48rem) 340px, 92vw" widths={[360, 540, 720]} />
                 {g.credit && <figcaption class="credit">Photo: {g.credit}</figcaption>}
               </figure>
             ))}
@@ -167,9 +167,9 @@ const schema = [
 
   .story__hero { max-width: calc(var(--content-max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: 0; }
   @media (min-width: 75rem) { .story__hero { padding-inline: var(--gutter); } }
-  .story__hero :global(img) { width: auto; max-width: 100%; max-height: 85vh; margin-inline: auto; }
+  .story__hero :global(img) { margin-inline: auto; }
   /* Never stretch a photo past its real size; small originals stay sharp. */
-  .story__hero--portrait :global(img) { width: auto; max-width: min(100%, 560px); margin-inline: auto; background: none; }
+  .story__hero--portrait :global(img) { background: none; }
   .story__hero .credit { padding-inline: var(--gutter); text-align: center; }
   .credit { margin-top: var(--space-2xs); font-size: var(--step--1); color: var(--text-muted); text-align: right; }
 
@@ -188,7 +188,6 @@ const schema = [
   .gallery h2, .faq h2 { font-size: var(--step-2); }
   .gallery__grid { margin-top: var(--space-m); display: grid; gap: var(--space-l) var(--space-m); grid-template-columns: 1fr; align-items: start; }
   @media (min-width: 36rem) { .gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .gallery figure :global(img) { width: auto; max-width: 100%; }
   .gallery .credit { text-align: left; }
 
   .disclosure { padding: var(--space-s) var(--space-m); border: 1px solid var(--rule); background: var(--white); font-size: var(--step--1); color: var(--text-muted); }

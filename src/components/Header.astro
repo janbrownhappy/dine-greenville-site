@@ -7,7 +7,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
 ---
 <header class="site-header">
   <div class="container site-header__inner">
-    <a class="site-header__home" href="/" aria-label="DINE and VINE greenville, home">
+    <a class="site-header__home" href="/" aria-label="DINE | VINE greenville home">
       <Logo />
     </a>
 
@@ -117,6 +117,12 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + '/')
     cursor: pointer;
   }
   .menu-button[hidden] { display: none; }
+  /* With JavaScript, phones show the collapsed menu from the first paint (no layout shift
+     while the script loads). Without it, the links stay visible. */
+  @media (max-width: 59.99rem) {
+    :global(.js) .menu-button[hidden] { display: inline-flex; }
+    :global(.js) .site-nav:not([data-collapsible]) { display: none; }
+  }
   .menu-button__icon, .menu-button__icon::before, .menu-button__icon::after,
   .menu-button__icon span {
     display: block;

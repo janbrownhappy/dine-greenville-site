@@ -13,10 +13,19 @@ interface Props {
   priority?: boolean;
   focus?: string;      // object-position for cropped images
   class?: string;
+  /** Show at natural size, never stretched: width is reserved before the image loads (no layout shift).
+      maxW / maxH are CSS lengths, e.g. { maxW: '560px', maxH: '85vh' }. */
+  natural?: boolean | { maxW?: string; maxH?: string };
 }
-const { src, alt, sizes, widths = [360, 540, 720, 960, 1200, 1600], priority = false, focus, class: cls } = Astro.props;
+const { src, alt, sizes, widths = [360, 540, 720, 960, 1200, 1600], priority = false, focus, class: cls, natural } = Astro.props;
 const meta = resolveImage(src);
 if (!meta && !isPreview) throw new Error(`Image not found: "${src}". Check the image path.`);
+let style = focus ? `object-position: ${focus};` : '';
+if (natural && meta) {
+  const o = natural === true ? {} : natural;
+  const caps = ['100%', `${meta.width}px`, o.maxW, o.maxH && `calc(${o.maxH} * ${(meta.width / meta.height).toFixed(4)})`].filter(Boolean);
+  style += `width: min(${caps.join(', ')}); height: auto;`;
+}
 ---
 {meta ? (
   <Picture
@@ -30,10 +39,10 @@ if (!meta && !isPreview) throw new Error(`Image not found: "${src}". Check the i
     decoding={priority ? 'sync' : 'async'}
     fetchpriority={priority ? 'high' : undefined}
     class={cls}
-    style={focus ? `object-position: ${focus}` : undefined}
+    style={style || undefined}
   />
 ) : (
-  <div class={`img-missing ${cls ?? ''}`} role="img" aria-label={alt}>Missing image: {src || '(none chosen)'}</div>
+  <div class={`img-missing ${cls ?? ''}`}>Missing image: {src || '(none chosen)'}</div>
 )}
 
 <style>

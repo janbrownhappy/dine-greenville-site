@@ -10,7 +10,8 @@
     "preview": "astro preview",
     "test:layout": "BASE_URL=http://site.test node tests/layout.cjs",
     "test:schema": "node tests/schema.cjs",
-    "test:links": "node tests/links.cjs"
+    "test:links": "node tests/links.cjs",
+    "build:cloudflare": "if [ \"$PUBLIC_SITE_ENV\" = \"preview\" ]; then npm run build:preview; else npm run build; fi"
   },
   "engines": {
     "node": ">=22.23.4"
@@ -23,7 +24,9 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
     "@types/node": "^22.20.7",
+    "lighthouse": "^13.7.0",
     "typescript": "^6.0.3"
   }
 }

@@ -48,7 +48,7 @@ const schema = [breadcrumbs([{ name: 'Home', path: '/' }, { name: d.title, path 
 
       {more.map((p) => (
         <figure class="cpage__more">
-          <Img src={p.image} alt={p.alt} sizes="(min-width: 48rem) 720px, 92vw" widths={[480, 720, 1080]} />
+          <Img src={p.image} alt={p.alt} natural sizes="(min-width: 48rem) 720px, 92vw" widths={[480, 720, 1080]} />
           {p.credit && <figcaption class="credit">Photo: {p.credit}</figcaption>}
         </figure>
       ))}
@@ -66,7 +66,6 @@ const schema = [breadcrumbs([{ name: 'Home', path: '/' }, { name: d.title, path 
   .cpage__lead :global(img) { width: 100%; max-height: 70vh; object-fit: cover; }
   .cpage__body { max-width: calc(46rem + 2 * var(--gutter)); padding-bottom: var(--space-2xl); }
   .cpage__more { margin-top: var(--space-xl); }
-  .cpage__more :global(img) { width: auto; max-width: 100%; }
   .credit { margin-top: var(--space-2xs); font-size: var(--step--1); color: var(--text-muted); }
   .cpage__updated { margin-top: var(--space-xl); font-size: var(--step--1); color: var(--text-muted); }
   .draft-flag { margin-left: var(--space-xs); font-size: var(--label); background: var(--gold); color: var(--green); padding: 0 var(--space-xs); letter-spacing: 0.1em; }
