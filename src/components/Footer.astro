@@ -1,0 +1,84 @@
+---
+import Logo from './Logo.astro';
+import { site, telHref, footerNav, mainNav } from '../site';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer on-dark">
+  <div class="container site-footer__grid">
+    <div class="site-footer__brand">
+      <a href="/" class="site-footer__home" aria-label="DINE and VINE greenville, home"><Logo tone="light" /></a>
+      <p>{site.tagline}</p>
+      <p class="site-footer__brands"><strong>DINE</strong> covers dining. <strong>VINE</strong> covers arts and culture.</p>
+    </div>
+
+    <nav aria-label="Magazine">
+      <h2 class="site-footer__heading">Magazine</h2>
+      <ul role="list">
+        {mainNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav aria-label="Footer">
+      <h2 class="site-footer__heading">About</h2>
+      <ul role="list">
+        {footerNav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="site-footer__heading">Contact</h2>
+      <address>
+        <ul role="list">
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          {site.phone && <li><a href={telHref(site.phone)}>{site.phone}</a></li>}
+          {site.address.street && (
+            <li>{site.address.street}, {site.address.locality}, {site.address.region} {site.address.postalCode}</li>
+          )}
+        </ul>
+      </address>
+      {site.social.length > 0 && (
+        <ul role="list" class="site-footer__social">
+          {site.social.map((s) => <li><a href={s.url} rel="me">{s.label}</a></li>)}
+        </ul>
+      )}
+    </div>
+  </div>
+  <div class="container site-footer__legal">
+    <p>&copy; {year} {site.name}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--green);
+    color: var(--cream);
+    padding-block: var(--space-2xl) var(--space-l);
+    font-size: var(--step--1);
+  }
+  .site-footer a { color: var(--cream); text-decoration-color: rgb(247 242 230 / 0.5); }
+  .site-footer a:hover { color: var(--gold); text-decoration-color: currentColor; }
+  .site-footer__grid {
+    display: grid;
+    gap: var(--space-xl) var(--space-l);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 36rem) { .site-footer__grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 60rem) { .site-footer__grid { grid-template-columns: 2fr 1fr 1fr 1.5fr; } }
+
+  .site-footer__brand p { margin-top: var(--space-s); max-width: 34ch; }
+  .site-footer__home { display: inline-flex; align-items: center; min-height: var(--tap); text-decoration: none; }
+  .site-footer__heading {
+    font-family: var(--font-body);
+    font-size: var(--label);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--space-xs);
+  }
+  .site-footer ul { list-style: none; padding: 0; }
+  .site-footer li a { display: inline-flex; align-items: center; min-height: var(--tap); }
+  address { font-style: normal; }
+  .site-footer__social { margin-top: var(--space-s); display: flex; flex-wrap: wrap; gap: 0 var(--space-m); }
+  .site-footer__legal { margin-top: var(--space-xl); color: var(--tan); }
+  .site-footer__legal p { padding-top: var(--space-m); border-top: 1px solid rgb(247 242 230 / 0.25); }
+</style>

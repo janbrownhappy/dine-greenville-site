@@ -1,0 +1,54 @@
+/* Design tokens. Change colors, type and spacing here, not in components. */
+:root {
+  /* Brand colors */
+  --green: #12342c;
+  --cream: #f7f2e6;
+  --burgundy: #7a1f35;
+  --burgundy-dark: #4d1522;
+  --gold: #f0d599;
+  --tan: #ede5d0;
+  --ink: #17211d;
+  --muted: #45504b;
+  --rule: #d8cfb9;
+  --white: #ffffff;
+
+  /* Roles */
+  --bg: var(--cream);
+  --text: var(--ink);
+  --text-muted: var(--muted);
+  --link: var(--burgundy);
+  --link-hover: var(--green);
+  --focus: var(--burgundy);
+  --focus-on-dark: var(--gold);
+
+  /* Type */
+  --font-display: 'Playfair Display Variable', Georgia, 'Times New Roman', serif;
+  --font-body: 'Source Sans 3 Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Fluid type scale: 360px to 1440px viewport */
+  --step--1: clamp(0.9375rem, 0.91rem + 0.12vw, 1rem);      /* 15 -> 16 */
+  --step-0: clamp(1.0625rem, 1.02rem + 0.19vw, 1.1875rem);  /* 17 -> 19 body */
+  --step-1: clamp(1.25rem, 1.17rem + 0.37vw, 1.5rem);       /* 20 -> 24 */
+  --step-2: clamp(1.5rem, 1.33rem + 0.74vw, 2rem);          /* 24 -> 32 */
+  --step-3: clamp(1.875rem, 1.6rem + 1.2vw, 2.75rem);       /* 30 -> 44 */
+  --step-4: clamp(2.25rem, 1.8rem + 2vw, 3.75rem);          /* 36 -> 60 */
+  --label: 0.8125rem;                                         /* 13 section labels */
+
+  /* Fluid space */
+  --space-2xs: clamp(0.25rem, 0.23rem + 0.09vw, 0.3125rem);
+  --space-xs: clamp(0.5rem, 0.46rem + 0.19vw, 0.625rem);
+  --space-s: clamp(0.75rem, 0.7rem + 0.23vw, 0.9375rem);
+  --space-m: clamp(1rem, 0.93rem + 0.37vw, 1.25rem);
+  --space-l: clamp(1.5rem, 1.39rem + 0.56vw, 1.875rem);
+  --space-xl: clamp(2rem, 1.78rem + 1.11vw, 2.75rem);
+  --space-2xl: clamp(3rem, 2.56rem + 2.22vw, 4.5rem);
+  --space-3xl: clamp(4rem, 3.33rem + 3.33vw, 6.25rem);
+
+  /* Layout */
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2rem);
+  --content-max: 72.5rem;   /* 1160px */
+  --wide-max: 90rem;        /* 1440px */
+  --measure: 68ch;          /* story text, about 65-75 characters */
+  --tap: 44px;
+  --radius: 2px;
+}

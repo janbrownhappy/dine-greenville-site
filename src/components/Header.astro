@@ -1,0 +1,172 @@
+---
+import Logo from './Logo.astro';
+import { mainNav } from '../site';
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const isCurrent = (href: string) => path === href || path.startsWith(href + '/');
+---
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="site-header__home" href="/" aria-label="DINE and VINE greenville, home">
+      <Logo />
+    </a>
+
+    <button
+      class="menu-button"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      hidden
+    >
+      <span class="menu-button__icon" aria-hidden="true"><span></span></span>
+      <span class="menu-button__text">Menu</span>
+    </button>
+
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul role="list">
+        {mainNav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Phones and small tablets: collapse the nav behind a menu button.
+  // Without JavaScript the links stay visible, so navigation never depends on scripts.
+  const button = document.querySelector<HTMLButtonElement>('.menu-button');
+  const nav = document.getElementById('site-nav');
+  const desktop = window.matchMedia('(min-width: 60rem)');
+
+  if (button && nav) {
+    const setOpen = (open: boolean, returnFocus = false) => {
+      button.setAttribute('aria-expanded', String(open));
+      nav.dataset.open = String(open);
+      if (!open && returnFocus) button.focus();
+    };
+
+    const sync = () => {
+      if (desktop.matches) {
+        button.hidden = true;
+        delete nav.dataset.collapsible;
+        delete nav.dataset.open;
+      } else {
+        button.hidden = false;
+        nav.dataset.collapsible = 'true';
+        setOpen(false);
+      }
+    };
+
+    button.addEventListener('click', () => {
+      setOpen(button.getAttribute('aria-expanded') !== 'true');
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setOpen(false, true);
+      }
+    });
+
+    // Close when focus or a click moves outside the header.
+    document.addEventListener('click', (e) => {
+      const header = button.closest('header');
+      if (button.getAttribute('aria-expanded') === 'true' && header && !header.contains(e.target as Node)) {
+        setOpen(false);
+      }
+    });
+
+    desktop.addEventListener('change', sync);
+    sync();
+  }
+</script>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--rule);
+    background: var(--cream);
+  }
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2xs) var(--space-l);
+    padding-block: var(--space-xs);
+  }
+  .site-header__home {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    text-decoration: none;
+  }
+
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: var(--tap);
+    min-width: var(--tap);
+    padding: 0 var(--space-s);
+    background: transparent;
+    border: 1px solid var(--green);
+    color: var(--green);
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .menu-button[hidden] { display: none; }
+  .menu-button__icon, .menu-button__icon::before, .menu-button__icon::after,
+  .menu-button__icon span {
+    display: block;
+    width: 18px;
+    height: 2px;
+    background: currentColor;
+  }
+  .menu-button__icon { position: relative; background: none; }
+  .menu-button__icon::before, .menu-button__icon::after { content: ''; position: absolute; left: 0; }
+  .menu-button__icon::before { top: -6px; }
+  .menu-button__icon::after { top: 6px; }
+  .menu-button[aria-expanded='true'] .menu-button__icon span { opacity: 0; }
+  .menu-button[aria-expanded='true'] .menu-button__icon::before { top: 0; transform: rotate(45deg); }
+  .menu-button[aria-expanded='true'] .menu-button__icon::after { top: 0; transform: rotate(-45deg); }
+
+  .site-nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-l);
+    padding: 0;
+    list-style: none;
+  }
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap);
+    color: var(--green);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+  }
+  .site-nav a:hover { border-bottom-color: var(--burgundy); }
+  .site-nav a[aria-current='page'] { border-bottom-color: var(--burgundy); color: var(--burgundy); }
+
+  /* Collapsed menu on phones and small tablets (only when JavaScript runs) */
+  .site-nav[data-collapsible='true'] { flex-basis: 100%; }
+  .site-nav[data-collapsible='true'][data-open='false'] { display: none; }
+  .site-nav[data-collapsible='true'] ul {
+    flex-direction: column;
+    padding-block: var(--space-xs) var(--space-s);
+    border-top: 1px solid var(--rule);
+  }
+  .site-nav[data-collapsible='true'] li + li { border-top: 1px solid var(--rule); }
+  .site-nav[data-collapsible='true'] a {
+    display: flex;
+    width: 100%;
+    min-height: 48px;
+    font-size: var(--step-1);
+    font-family: var(--font-display);
+    border-bottom: 0;
+  }
+  .site-nav[data-collapsible='true'] a[aria-current='page'] { text-decoration: underline; text-decoration-thickness: 2px; }
+</style>

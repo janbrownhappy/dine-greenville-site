@@ -1,0 +1,17 @@
+{
+  "name": "DINE | VINE greenville",
+  "shortName": "DINE-greenville",
+  "tagline": "Greenville dining, arts and culture, in print and online.",
+  "url": "https://www.dine-greenville.info",
+  "email": "info@dine-greenville.info",
+  "phone": "",
+  "phoneNote": "[CONFIRM 864-567-9248 (current site) or 864.693.3463 (print masthead)]. Left blank so no unconfirmed number is shown.",
+  "address": {
+    "street": "",
+    "locality": "",
+    "region": "SC",
+    "postalCode": "",
+    "note": "[CONFIRM 2607 Woodruff Road, Suite E511, Simpsonville, SC 29681 for web use]"
+  },
+  "social": []
+}

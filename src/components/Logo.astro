@@ -1,0 +1,22 @@
+---
+interface Props { tone?: 'dark' | 'light' }
+const { tone = 'dark' } = Astro.props;
+---
+<span class={`logo logo--${tone}`}>
+  DINE<span class="logo__sep" aria-hidden="true">&nbsp;|&nbsp;</span><span class="visually-hidden"> and </span><span class="logo__vine">VINE</span>&nbsp;<span class="logo__city">greenville</span>
+</span>
+
+<style>
+  .logo {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 1.3rem + 0.9vw, 1.875rem);
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--green);
+  }
+  .logo__sep, .logo__vine { color: var(--burgundy); }
+  .logo__city { font-size: 0.57em; font-weight: 400; }
+  .logo--light { color: var(--cream); }
+  .logo--light .logo__sep, .logo--light .logo__vine { color: var(--gold); }
+</style>

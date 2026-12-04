@@ -1,0 +1,62 @@
+---
+// Phase 1 shell: hero only. Issue stories, events, guides and the rest arrive in Phase 3.
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import cover from '../../images/stories/cover.jpg';
+import { site } from '../site';
+---
+<BaseLayout
+  title={site.name}
+  description="DINE | VINE greenville: Greenville, SC dining, arts and culture, in print and online. Read the VINE Winter 26/27 issue."
+>
+  <section class="hero on-dark" aria-labelledby="hero-title">
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <p class="label">VINE Winter 26/27 · New issue</p>
+        <h1 id="hero-title">Made to share, this winter in the Upstate</h1>
+        <p class="hero__dek">Greenville arts, culture and the people behind them. Featuring artist Craig Ragsdale, filmmaker Nigel Butler and The Gift Edit.</p>
+        <p class="hero__credit">Presented by Sandpiper Agency.</p>
+        <div class="hero__actions">
+          <a class="btn btn--gold" href="/magazine">Read the Issue</a>
+          <a class="btn btn--ghost-light" href="/dine">See DINE, our dining magazine</a>
+        </div>
+      </div>
+      <figure class="hero__cover">
+        <Image
+          src={cover}
+          alt="VINE Winter 26/27 cover: Craig Ragsdale painting of geese in flight against a gold sunburst"
+          widths={[320, 480, 640, 900]}
+          sizes="(min-width: 60rem) 420px, (min-width: 36rem) 60vw, 80vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    background: var(--burgundy-dark);
+    color: var(--cream);
+    padding-block: var(--space-xl) var(--space-2xl);
+  }
+  .hero__inner {
+    display: grid;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+  @media (min-width: 48rem) {
+    .hero__inner { grid-template-columns: 1.2fr 1fr; gap: var(--space-2xl); }
+  }
+  .hero h1 { color: var(--cream); margin-block: var(--space-s) var(--space-m); }
+  .hero__dek { font-size: var(--step-1); line-height: 1.45; max-width: 36ch; }
+  .hero__credit { margin-top: var(--space-xs); color: var(--tan); font-size: var(--step--1); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-s); margin-top: var(--space-l); }
+  .hero__cover { justify-self: center; width: min(100%, 420px); }
+  .hero__cover img { width: 100%; box-shadow: 0 24px 48px rgb(0 0 0 / 0.45); }
+  /* Phones: keep the headline above the fold by shrinking the cover */
+  @media (max-width: 47.99rem) {
+    .hero__cover { width: min(70%, 320px); }
+  }
+</style>

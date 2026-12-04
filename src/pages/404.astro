@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page not found" description="We could not find that page." noindex>
+  <section class="section">
+    <div class="container notfound">
+      <p class="label">Error 404</p>
+      <h1>We could not find that page</h1>
+      <p>The link may be old, or the page may have moved. Try one of these instead:</p>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/stories">All stories</a></li>
+        <li><a href="/events">Upcoming events</a></li>
+        <li><a href="/magazine">Read the magazine</a></li>
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound { max-width: var(--measure); }
+  .notfound h1 { margin-block: var(--space-xs) var(--space-m); }
+  .notfound ul { margin-top: var(--space-s); padding-left: 1.2em; }
+  .notfound li a { display: inline-flex; align-items: center; min-height: var(--tap); }
+</style>
