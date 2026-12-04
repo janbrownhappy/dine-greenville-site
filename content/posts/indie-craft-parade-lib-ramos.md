@@ -1,6 +1,5 @@
 ---
 title: "Q&A: Lib Ramos on Indie Craft Parade"
-slug: "indie-craft-parade-lib-ramos"
 section: "Local Craft"
 brand: "VINE"
 issue: "Fall 2026"

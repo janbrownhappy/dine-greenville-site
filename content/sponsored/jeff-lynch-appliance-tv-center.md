@@ -1,6 +1,5 @@
 ---
 title: "Welcome to the Upstate, Welcome to Jeff Lynch"
-slug: "jeff-lynch-appliance-tv-center"
 section: "Sponsored"
 brand: "VINE"
 issue: "Fall 2026"

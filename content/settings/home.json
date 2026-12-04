@@ -1,0 +1,18 @@
+{
+  "heroIssue": "winter-2026-27",
+  "heroLabel": "VINE Winter 26/27 · New issue",
+  "featuredStories": [],
+  "spotlight": {
+    "label": "Spotlight · Local Film",
+    "quote": "It doesn't have to be perfect. Sometimes the messy stories are the most beautiful.",
+    "attribution": "Nigel Butler, filmmaker, The Last Sunday of High School",
+    "story": "nigel-butler-last-sunday-of-high-school",
+    "buttonText": "Meet Nigel Butler",
+    "image": "images/stories/butler.jpg",
+    "imageAlt": "A scene from The Last Sunday of High School"
+  },
+  "advertiseBanner": {
+    "title": "Put your business in front of local readers",
+    "text": "Print and online, with [CONFIRM 250+] pickup locations."
+  }
+}

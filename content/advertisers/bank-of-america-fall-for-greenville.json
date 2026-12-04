@@ -1,0 +1,15 @@
+{
+  "name": "Bank of America Fall for Greenville",
+  "issues": [
+    "Fall 2026"
+  ],
+  "printPage": 34,
+  "artwork": "images/ads/fall26/fall-for-greenville-1.png",
+  "artworkAlt": "Bank of America Fall for Greenville advertisement",
+  "background": "#ffffff",
+  "website": "https://fallforgreenville.net",
+  "placements": [],
+  "webPlacementApproved": false,
+  "status": "draft",
+  "note": "Event ad; dates have passed"
+}

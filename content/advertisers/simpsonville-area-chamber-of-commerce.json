@@ -1,0 +1,15 @@
+{
+  "name": "Simpsonville Area Chamber of Commerce",
+  "issues": [
+    "Fall 2026"
+  ],
+  "printPage": 5,
+  "artwork": "images/ads/fall26/simpsonville-chamber.png",
+  "artworkAlt": "Simpsonville Area Chamber of Commerce advertisement",
+  "background": "#ffffff",
+  "website": "",
+  "placements": [],
+  "webPlacementApproved": false,
+  "status": "draft",
+  "note": ""
+}

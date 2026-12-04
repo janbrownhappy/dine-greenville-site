@@ -1,0 +1,35 @@
+---
+// Newsletter signup. The provider is set by environment variables (Phase 4).
+// Until one is chosen, the preview shows a placeholder and production refuses to build.
+const action = import.meta.env.PUBLIC_NEWSLETTER_ACTION as string | undefined;
+---
+<section class="newsletter on-dark" aria-labelledby="newsletter-title">
+  <div class="newsletter__inner">
+    <h2 id="newsletter-title">Get the week's best of Greenville</h2>
+    <p>Local dining, arts and events in your inbox.</p>
+    {action ? (
+      <form method="post" action={action} class="newsletter__form" data-analytics="newsletter">
+        <label for="newsletter-email">Email address</label>
+        <div class="newsletter__row">
+          <input id="newsletter-email" name="email" type="email" autocomplete="email" required />
+          <button type="submit">Subscribe</button>
+        </div>
+      </form>
+    ) : (
+      <p class="newsletter__todo">[PLACEHOLDER] Newsletter form: provider not chosen yet.</p>
+    )}
+  </div>
+</section>
+
+<style>
+  .newsletter { background: var(--green); color: var(--cream); padding: var(--space-xl) var(--gutter); }
+  .newsletter__inner { max-width: 40rem; margin-inline: auto; }
+  .newsletter h2 { color: var(--cream); font-size: var(--step-2); }
+  .newsletter p { margin-top: var(--space-xs); }
+  .newsletter__form { margin-top: var(--space-m); }
+  .newsletter label { display: block; font-size: var(--step--1); margin-bottom: var(--space-2xs); }
+  .newsletter__row { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .newsletter input { flex: 1 1 14rem; min-width: 0; min-height: 48px; padding: 0 var(--space-s); border: 0; color: var(--ink); background: var(--white); }
+  .newsletter button { min-height: 48px; padding: 0 var(--space-l); border: 0; background: var(--gold); color: var(--green); font-weight: 700; cursor: pointer; }
+  .newsletter__todo { border: 2px dashed var(--gold); padding: var(--space-s); }
+</style>

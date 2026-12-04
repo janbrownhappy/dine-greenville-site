@@ -1,6 +1,5 @@
 ---
 title: "The Gift Edit: Made to Share in the Upstate"
-slug: "upstate-sc-local-gift-guide"
 section: "The Gift Edit"
 brand: "VINE"
 issue: "Winter 26/27"
@@ -16,6 +15,7 @@ shortAnswer: "For local gifts in the Upstate, try LiLi + KoKo in Simpsonville fo
 facts: [{"label": "LiLi + KoKo", "value": "Simpsonville: boutique and wine bar"}, {"label": "Twig & Tweed", "value": "306 South Main Street, Travelers Rest; Wednesday to Sunday"}, {"label": "Artfully and Vino & Van Gogh", "value": "407 Augusta Street, Greenville; classes average about $40"}, {"label": "Calmettos USA", "value": "Online and at Upstate retailers"}]
 faq: [{"q": "Where can I find an experience gift?", "a": "Gift cards to Artfully and Vino & Van Gogh work for supplies or classes."}, {"q": "Where is Calmettos USA sold?", "a": "InsideOut at Home, The Crescent Olive, The Cook's Station, Scarlet Tassel, Samantha Grace, The Pickwick, Kat Carlyle and online."}]
 disclosure: "Written with Sandpiper Agency, presenting partner of the VINE Winter 26/27 issue. [CONFIRM WORDING]"
+status: "draft"
 ---
 
 This season, skip the endless aisles. From a Simpsonville boutique with a wine bar to a Travelers Rest home shop, an art store born by accident, and a palmetto that found its way onto everyday treasures, these are the Upstate gifts worth giving.

@@ -1,6 +1,5 @@
 ---
 title: "Maymont: Clothing Is Not About Chasing the Next Trend"
-slug: "maymont-greenville-main-street"
 section: "Local Design"
 brand: "VINE"
 issue: "Winter 26/27"
@@ -16,6 +15,7 @@ shortAnswer: "Maymont is a clothing brand with a store at 233 N Main St in downt
 facts: [{"label": "Address", "value": "233 N Main St, Greenville, SC 29601"}, {"label": "Founder", "value": "Katerina Vashchilko"}, {"label": "Founded", "value": "2020, Belarus"}, {"label": "Web", "value": "maymont.shop"}]
 faq: [{"q": "Where is Maymont in Greenville?", "a": "233 N Main St, Greenville, SC 29601."}, {"q": "Where are the clothes made?", "a": "In the brand's own operation in Belarus."}]
 disclosure: "Written with Sandpiper Agency, presenting partner of the VINE Winter 26/27 issue. [CONFIRM WORDING]"
+status: "draft"
 ---
 
 ## A House for Style

@@ -1,0 +1,85 @@
+# Runs on every save from the editor (each save is a commit).
+# If content would break the live site, opens an issue assigned to the site manager;
+# GitHub emails it, naming the file and field. The live site keeps its last good version.
+# When a later save fixes it, the issue closes itself.
+name: Content check
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: content-check
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Check content
+        id: check
+        run: |
+          set +e
+          node scripts/check-content.mjs --mode=production > check.txt 2>&1
+          code=$?
+          cat check.txt
+          echo "failed=$([ $code -ne 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: Open or update the problem report
+        if: steps.check.outputs.failed == 'true'
+        uses: actions/github-script@v7
+        env:
+          MANAGER: ${{ vars.SITE_MANAGER_GITHUB || github.repository_owner }}
+        with:
+          script: |
+            const fs = require('fs');
+            const output = fs.readFileSync('check.txt', 'utf8');
+            const failed = output.slice(output.indexOf('Content check failed'));
+            const lines = failed.split('\n').filter((l) => l.startsWith('  - '));
+            const commit = context.payload.head_commit;
+            const body = [
+              'A recent save has a problem, so the live site was **not** updated. It still shows the last good version.',
+              '',
+              `**Last save:** ${commit ? `"${commit.message.split('\n')[0]}" by ${commit.author?.name ?? 'unknown'}` : context.sha}`,
+              '',
+              '**What to fix** (file → field: problem):',
+              ...lines.map((l) => l.replace(/^  - /, '- ')),
+              '',
+              'Open the item in the editor, fix the field, and save. This issue closes itself when the check passes.',
+              '',
+              `[Full log](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`,
+            ].join('\n');
+            const { data: open } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: 'content-check' });
+            if (open.length) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: open[0].number, body });
+            } else {
+              await github.rest.issues.create({
+                ...context.repo,
+                title: 'Website not updated: content needs a fix',
+                body,
+                labels: ['content-check'],
+                assignees: [process.env.MANAGER],
+              });
+            }
+            core.setFailed('Content check failed. See the issue for details.');
+      - name: Close the problem report
+        if: steps.check.outputs.failed == 'false'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: open } = await github.rest.issues.listForRepo({ ...context.repo, state: 'open', labels: 'content-check' });
+            for (const issue of open) {
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: 'Fixed: the content check passes again. The live site will update with the next build.' });
+              await github.rest.issues.update({ ...context.repo, issue_number: issue.number, state: 'closed' });
+            }

@@ -42,6 +42,12 @@ const VIEWPORTS = [
       const bodySize = await page.evaluate(() => parseFloat(getComputedStyle(document.body).fontSize));
       if (bodySize < 17) failures.push(`${path} @ ${vp.name}: body text ${bodySize}px is under 17px`);
       if (SHOTS) {
+        // Scroll through the page so lazy-loaded images load before the full-page screenshot.
+        await page.evaluate(async () => {
+          for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 60)); }
+          window.scrollTo(0, 0);
+        });
+        await page.waitForLoadState('networkidle');
         const slug = path === '/' ? 'home' : path.replace(/\//g, '_').replace(/^_/, '');
         await page.screenshot({ path: `screenshots/${slug}-${vp.name}.png`, fullPage: true });
       }

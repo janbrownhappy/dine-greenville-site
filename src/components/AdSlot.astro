@@ -1,0 +1,35 @@
+---
+// One clearly labeled sponsor slot. Shows only an advertiser that is Published
+// and marked as approved for web placement.
+import { getEntry } from 'astro:content';
+import Img from './Img.astro';
+import { isVisible } from '../lib/content';
+
+interface Props { advertiser?: string }
+const { advertiser } = Astro.props;
+const ad = advertiser ? await getEntry('advertisers', advertiser) : undefined;
+const show = ad && isVisible(ad) && ad.data.webPlacementApproved && ad.data.artwork;
+---
+{show && ad && (
+  <aside class="ad" aria-label="Advertisement">
+    <p class="ad__label">Advertisement</p>
+    {ad.data.website ? (
+      <a href={ad.data.website} rel="sponsored noopener" target="_blank" data-analytics="sponsor-click" data-sponsor={ad.data.name}
+         style={`background:${ad.data.background || '#fff'}`} class="ad__box">
+        <Img src={ad.data.artwork} alt={ad.data.artworkAlt || ad.data.name} sizes="(min-width: 40rem) 600px, 92vw" widths={[360, 600, 900]} />
+        <span class="visually-hidden"> (opens in a new tab)</span>
+      </a>
+    ) : (
+      <div class="ad__box" style={`background:${ad.data.background || '#fff'}`}>
+        <Img src={ad.data.artwork} alt={ad.data.artworkAlt || ad.data.name} sizes="(min-width: 40rem) 600px, 92vw" widths={[360, 600, 900]} />
+      </div>
+    )}
+  </aside>
+)}
+
+<style>
+  .ad { max-width: 600px; margin-inline: auto; padding: var(--space-s); border: 1px solid var(--rule); background: var(--white); }
+  .ad__label { font-size: var(--label); letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-muted); margin-bottom: var(--space-xs); }
+  .ad__box { display: flex; justify-content: center; padding: var(--space-s); }
+  .ad__box :global(img) { max-height: 300px; width: auto; }
+</style>

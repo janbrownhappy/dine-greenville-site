@@ -1,0 +1,15 @@
+{
+  "name": "Realtorian",
+  "issues": [
+    "Fall 2026"
+  ],
+  "printPage": 17,
+  "artwork": "images/ads/fall26/realtorian.png",
+  "artworkAlt": "Realtorian advertisement",
+  "background": "#ffffff",
+  "website": "",
+  "placements": [],
+  "webPlacementApproved": false,
+  "status": "draft",
+  "note": "QR code ad"
+}

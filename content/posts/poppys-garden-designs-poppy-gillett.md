@@ -1,6 +1,5 @@
 ---
 title: "Poppy’s Garden: Where 14-Year-Old Moxie Meets High Fashion"
-slug: "poppys-garden-designs-poppy-gillett"
 section: "Local Design"
 brand: "VINE"
 issue: "Fall 2026"

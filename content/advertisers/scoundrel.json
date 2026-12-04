@@ -1,0 +1,17 @@
+{
+  "name": "Scoundrel",
+  "issues": [
+    "Winter 26/27"
+  ],
+  "printPage": null,
+  "artwork": "images/ads/scoundrel.png",
+  "artworkAlt": "Scoundrel logo",
+  "background": "#121212",
+  "website": "",
+  "placements": [
+    "home-logo-wall"
+  ],
+  "webPlacementApproved": false,
+  "status": "draft",
+  "note": "Logo and name from the homepage mockup. [CONFIRM] web placement and website address."
+}

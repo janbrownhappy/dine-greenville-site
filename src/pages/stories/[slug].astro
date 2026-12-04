@@ -1,0 +1,192 @@
+---
+import { getCollection, render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Img from '../../components/Img.astro';
+import StoryCard from '../../components/StoryCard.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { getStories, isVisible, relatedTo, type Story } from '../../lib/content';
+import { formatDate, isRealDate } from '../../lib/dates';
+import { resolveImage } from '../../lib/images';
+
+export async function getStaticPaths() {
+  const stories = (await getCollection('stories')).filter(isVisible);
+  return stories.map((story) => ({ params: { slug: story.id }, props: { story } }));
+}
+
+interface Props { story: Story }
+const { story } = Astro.props;
+const d = story.data;
+const { Content } = await render(story);
+const related = relatedTo(story, await getStories());
+const issue = (await getCollection('issues')).find((i) => i.data.issue === d.issue);
+const heroMeta = resolveImage(d.image);
+// Social share image: a 1200px JPEG, never the full-size original.
+const ogImage = heroMeta ? (await getImage({ src: heroMeta, width: Math.min(1200, heroMeta.width), format: 'jpg' })).src : undefined;
+const isPortrait = heroMeta ? heroMeta.height > heroMeta.width * 1.1 : false;
+const brandHref = d.brand === 'DINE' ? '/dine' : '/vine';
+---
+<BaseLayout title={d.seoTitle || d.title} description={d.metaDescription || d.dek} image={ogImage} type="article">
+  <article class="story">
+    <header class="container story__head">
+      <nav aria-label="Breadcrumb" class="crumbs">
+        <ol role="list">
+          <li><a href="/">Home</a></li>
+          <li><a href={brandHref}>{d.brand}</a></li>
+          <li><a href="/stories">Stories</a></li>
+          <li aria-current="page">{d.title}</li>
+        </ol>
+      </nav>
+
+      {d.sponsored ? (
+        <p class="story__sponsored">Sponsored content{d.sponsor && <> · from {d.sponsor}</>}</p>
+      ) : (
+        <p class="label">{d.brand} · {d.section}</p>
+      )}
+      <h1>{d.title}</h1>
+      {d.dek && <p class="story__dek">{d.dek}</p>}
+      <p class="story__byline">
+        <span>By {d.author}</span>
+        <span aria-hidden="true"> · </span>
+        {isRealDate(d.date) ? <time datetime={d.date}>{formatDate(d.date)}</time> : <span>{d.date}</span>}
+        {issue && <><span aria-hidden="true"> · </span><span>From <a href="/magazine">{issue.data.title}</a></span></>}
+      </p>
+      {d.reviewNote && <p class="review-note" role="note">Editor note (preview only): {d.reviewNote}</p>}
+    </header>
+
+    <figure class:list={['story__hero', { 'story__hero--portrait': isPortrait }]}>
+      <Img src={d.image} alt={d.imageAlt} priority
+        sizes={isPortrait ? '(min-width: 60rem) 560px, 92vw' : '(min-width: 75rem) 1160px, 100vw'}
+        widths={[400, 640, 900, 1200, 1600, 2000]} />
+      {d.imageCredit && <figcaption class="credit">Photo: {d.imageCredit}</figcaption>}
+    </figure>
+
+    <div class="container story__body">
+      {d.shortAnswer && (
+        <section class="answer" aria-labelledby="short-answer">
+          <h2 id="short-answer">The short answer</h2>
+          <p>{d.shortAnswer}</p>
+        </section>
+      )}
+
+      {d.facts.length > 0 && (
+        <section class="facts" aria-labelledby="key-facts">
+          <h2 id="key-facts">Key facts</h2>
+          <dl>
+            {d.facts.map((f) => (<div><dt>{f.label}</dt><dd>{f.value}</dd></div>))}
+          </dl>
+        </section>
+      )}
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {d.gallery.length > 0 && (
+        <section class="gallery" aria-labelledby="photos">
+          <h2 id="photos">Photos</h2>
+          <div class="gallery__grid">
+            {d.gallery.map((g) => (
+              <figure>
+                <Img src={g.image} alt={g.alt} sizes="(min-width: 48rem) 340px, 92vw" widths={[360, 540, 720]} />
+                {g.credit && <figcaption class="credit">Photo: {g.credit}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {d.disclosure && <p class="disclosure" role="note">{d.disclosure}</p>}
+
+      {d.faq.length > 0 && (
+        <section class="faq" aria-labelledby="questions">
+          <h2 id="questions">Common questions</h2>
+          {d.faq.map((f) => (<div class="faq__item"><h3>{f.q}</h3><p>{f.a}</p></div>))}
+        </section>
+      )}
+
+      <AdSlot advertiser={d.sponsorSlot} />
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="section related" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title">More stories</h2>
+        <div class="related__grid">
+          {related.map((s) => <StoryCard story={s} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <Newsletter />
+</BaseLayout>
+
+<style>
+  .story__head { padding-block: var(--space-l) var(--space-l); max-width: calc(52rem + 2 * var(--gutter)); }
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 0 var(--space-xs); padding: 0; list-style: none; font-size: var(--step--1); color: var(--text-muted); }
+  .crumbs li { display: inline-flex; align-items: center; min-width: 0; }
+  .crumbs li + li::before { content: '/'; margin-right: var(--space-xs); color: var(--rule); }
+  .crumbs a { display: inline-flex; align-items: center; min-height: var(--tap); }
+  .crumbs [aria-current] { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 20ch; }
+  .story__head .label { margin-top: var(--space-s); }
+  .story__head h1 { margin-top: var(--space-xs); font-size: var(--step-4); }
+  .story__dek { margin-top: var(--space-s); font-size: var(--step-1); line-height: 1.45; color: var(--text-muted); max-width: 40ch; }
+  .story__byline { margin-top: var(--space-m); font-size: var(--step--1); color: var(--text-muted); }
+  .story__byline span:first-child { font-weight: 700; color: var(--text); }
+  .story__sponsored {
+    display: inline-block; margin-top: var(--space-s); padding: var(--space-2xs) var(--space-s);
+    background: var(--gold); color: var(--green); font-weight: 700; font-size: var(--step--1);
+  }
+  .review-note { margin-top: var(--space-m); padding: var(--space-s); border: 2px dashed var(--burgundy); color: var(--burgundy); font-weight: 600; }
+
+  .story__hero { max-width: calc(var(--content-max) + 2 * var(--gutter)); margin-inline: auto; padding-inline: 0; }
+  @media (min-width: 75rem) { .story__hero { padding-inline: var(--gutter); } }
+  .story__hero :global(img) { width: auto; max-width: 100%; max-height: 85vh; margin-inline: auto; }
+  /* Never stretch a photo past its real size; small originals stay sharp. */
+  .story__hero--portrait :global(img) { width: auto; max-width: min(100%, 560px); margin-inline: auto; background: none; }
+  .story__hero .credit { padding-inline: var(--gutter); text-align: center; }
+  .credit { margin-top: var(--space-2xs); font-size: var(--step--1); color: var(--text-muted); text-align: right; }
+
+  .story__body { max-width: calc(var(--measure) + 2 * var(--gutter)); padding-block: var(--space-xl) var(--space-2xl); }
+  .story__body > * + * { margin-top: var(--space-xl); }
+
+  .answer { background: var(--tan); border-left: 4px solid var(--burgundy); padding: var(--space-m) var(--space-l); }
+  .answer h2, .facts h2 { font-family: var(--font-body); font-size: var(--label); letter-spacing: 0.15em; text-transform: uppercase; color: var(--burgundy); }
+  .answer p { margin-top: var(--space-xs); font-size: var(--step-1); line-height: 1.5; }
+  .facts { border-block: 1px solid var(--rule); padding-block: var(--space-m); }
+  .facts dl { margin-top: var(--space-xs); display: grid; gap: var(--space-xs) var(--space-l); }
+  @media (min-width: 36rem) { .facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .facts dt { font-weight: 700; font-size: var(--step--1); color: var(--text-muted); }
+  .facts dd { margin: 0; }
+
+  .prose { font-size: var(--step-0); line-height: 1.7; }
+  .prose :global(> * + *) { margin-top: 1.1em; }
+  .prose :global(h2) { font-size: var(--step-2); margin-top: 1.8em; }
+  .prose :global(h3) { margin-top: 1.5em; }
+  .prose :global(blockquote) {
+    margin-block: 1.6em; margin-inline: 0; padding-left: var(--space-m);
+    border-left: 3px solid var(--gold); font-family: var(--font-display); font-style: italic;
+    font-size: var(--step-1); line-height: 1.45; color: var(--green);
+  }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.3em; }
+  .prose :global(a) { overflow-wrap: anywhere; }
+
+  .gallery h2, .faq h2 { font-size: var(--step-2); }
+  .gallery__grid { margin-top: var(--space-m); display: grid; gap: var(--space-l) var(--space-m); grid-template-columns: 1fr; align-items: start; }
+  @media (min-width: 36rem) { .gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .gallery figure :global(img) { width: auto; max-width: 100%; }
+  .gallery .credit { text-align: left; }
+
+  .disclosure { padding: var(--space-s) var(--space-m); border: 1px solid var(--rule); background: var(--white); font-size: var(--step--1); color: var(--text-muted); }
+  .faq__item { margin-top: var(--space-m); }
+  .faq__item h3 { font-size: var(--step-1); }
+  .faq__item p { margin-top: var(--space-2xs); }
+
+  .related h2 { font-size: var(--step-3); }
+  .related__grid { margin-top: var(--space-l); display: grid; gap: var(--space-xl) var(--space-l); grid-template-columns: 1fr; }
+  @media (min-width: 36rem) { .related__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 60rem) { .related__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+</style>

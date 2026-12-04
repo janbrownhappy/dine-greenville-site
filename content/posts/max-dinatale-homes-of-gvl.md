@@ -1,6 +1,5 @@
 ---
 title: "The Art of a Comeback"
-slug: "max-dinatale-homes-of-gvl"
 section: "Local Aesthetic"
 brand: "VINE"
 issue: "Fall 2026"

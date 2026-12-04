@@ -1,4 +1,9 @@
-# About VINE
+---
+title: "About VINE"
+seoTitle: "About DINE | VINE greenville"
+metaDescription: "VINE by DINE-Greenville shares the stories of Greenville artists, musicians and entrepreneurs. Meet the team behind the magazine."
+status: "draft"
+---
 
 VINE by DINE-Greenville exists to connect, celebrate, and elevate Greenville’s vibrant arts scene by sharing the stories of the people behind it- with the idea of unreasonable hospitality at our core. We believe in the power of arts to build community, spark conversation, and create unforgettable experiences. Through storytelling, we shine a light on the hardworking artists, musicians, and entrepreneurs who make the Upstate’s culture so extraordinary and we go beyond expectations to honor them always.
 

@@ -1,0 +1,28 @@
+{
+  "title": "VINE Fall 2026",
+  "issue": "Fall 2026",
+  "brand": "VINE",
+  "volume": "005",
+  "season": "Fall 2026",
+  "sortDate": "2026-09-01",
+  "cover": "images/site/cover-fall-2026.jpg",
+  "coverAlt": "VINE Fall 2026 cover featuring Poppy’s Garden, with insets of a Mr. 8 painting and the Indie Craft Parade sign",
+  "coverPhotography": "David Andrews",
+  "presentedBy": "",
+  "headline": "Poppy’s Garden: where 14-year-old moxie meets high fashion",
+  "dek": "Also in this issue: an interview with artist Mr. 8, and Indie Craft Parade.",
+  "flipbookUrl": "[PLACEHOLDER]",
+  "stories": [
+    "fall-for-greenville-2026",
+    "indie-craft-parade-lib-ramos",
+    "max-dinatale-homes-of-gvl",
+    "meet-the-editor-jade-cahoon",
+    "mr-8-albert-roberts-artist",
+    "poppys-garden-designs-poppy-gillett"
+  ],
+  "sponsored": [
+    "jeff-lynch-appliance-tv-center"
+  ],
+  "status": "draft",
+  "note": "[CONFIRM] Cover shows a minor (Poppy Gillett): needs parent or guardian approval for web use, like the story. Cover file still has print crop marks."
+}

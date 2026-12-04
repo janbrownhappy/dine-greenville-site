@@ -1,0 +1,17 @@
+{
+  "name": "Hotel Hartness",
+  "issues": [
+    "Winter 26/27"
+  ],
+  "printPage": null,
+  "artwork": "images/ads/hartness.png",
+  "artworkAlt": "Hotel Hartness logo",
+  "background": "#3f3f3f",
+  "website": "",
+  "placements": [
+    "home-logo-wall"
+  ],
+  "webPlacementApproved": false,
+  "status": "draft",
+  "note": "Logo and name from the homepage mockup. [CONFIRM] web placement and website address."
+}

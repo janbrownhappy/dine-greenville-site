@@ -1,0 +1,47 @@
+---
+import Img from './Img.astro';
+import { storyUrl, type Story } from '../lib/content';
+
+interface Props { story: Story; headingLevel?: 'h2' | 'h3'; priority?: boolean }
+const { story, headingLevel = 'h3', priority = false } = Astro.props;
+const d = story.data;
+const href = storyUrl(story.id);
+const H = headingLevel;
+---
+<article class="card">
+  <a class="card__media" href={href} tabindex="-1" aria-hidden="true">
+    <Img
+      src={d.image}
+      alt=""
+      sizes="(min-width: 75rem) 270px, (min-width: 60rem) 30vw, (min-width: 36rem) 45vw, 92vw"
+      widths={[360, 540, 720]}
+      focus={d.imageFocus || 'center 25%'}
+      priority={priority}
+    />
+  </a>
+  <p class="label">{d.sponsored ? `Sponsored · ${d.sponsor}` : d.section}</p>
+  <H class="card__title"><a href={href}>{d.title}</a></H>
+  {d.dek && <p class="card__dek">{d.dek}</p>}
+  {d.status === 'draft' && <p class="draft-flag">Draft</p>}
+</article>
+
+<style>
+  .card { display: flex; flex-direction: column; gap: var(--space-xs); min-width: 0; position: relative; }
+  .card__media { display: block; aspect-ratio: 3 / 2; overflow: hidden; background: var(--tan); }
+  .card__media :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+  .card:hover .card__media :global(img) { transform: scale(1.03); }
+  .card .label { margin-top: var(--space-2xs); }
+  .card__title { font-size: var(--step-1); }
+  .card__title a { color: var(--ink); text-decoration: none; }
+  /* The whole card is clickable via the title link; no hover-only content. */
+  .card__title a::after { content: ''; position: absolute; inset: 0; }
+  .card__title a:hover { color: var(--burgundy); text-decoration: underline; }
+  .card__title a:focus-visible { outline: none; }
+  .card:has(.card__title a:focus-visible) { outline: 3px solid var(--focus); outline-offset: 4px; }
+  .card__dek { color: var(--text-muted); font-size: var(--step--1); line-height: 1.5; }
+  .draft-flag {
+    align-self: flex-start;
+    font-size: var(--label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;
+    background: var(--gold); color: var(--green); padding: 0 var(--space-xs);
+  }
+</style>

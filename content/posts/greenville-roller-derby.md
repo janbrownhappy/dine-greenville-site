@@ -1,6 +1,5 @@
 ---
 title: "Greenville Roller Derby: Where Grit Meets Community"
-slug: "greenville-roller-derby"
 section: "Local League"
 brand: "VINE"
 issue: "Winter 26/27"
@@ -16,6 +15,7 @@ shortAnswer: "Greenville Roller Derby is a volunteer-run league that plays home 
 facts: [{"label": "Next event", "value": "SnowBRAWL Derby Mixer, Saturday, December 12"}, {"label": "Venue", "value": "The Pavilion, 400 Scottswood Rd, Taylors"}, {"label": "Join", "value": "Recruitment reopens in January, ages 18+"}, {"label": "Web", "value": "greenvillerollerderby.com"}]
 faq: [{"q": "Do I need to know how to skate?", "a": "No. New skaters begin with the 12-week Freshmeat program."}, {"q": "Do I need my own gear?", "a": "Gear can be borrowed until you are ready to buy your own."}]
 disclosure: "Written with Sandpiper Agency, presenting partner of the VINE Winter 26/27 issue. [CONFIRM WORDING]"
+status: "draft"
 ---
 
 Roller derby is one of the few sports where a woman can learn to hit—and be hit—on purpose, then grab a drink with her opponents afterward. In Greenville, that culture has been building since 2008, when a group of women founded the league as the Greenville Derby Dames. Their goal was simple: provide quality, alternative sports entertainment and empower women of all walks of life to be active in the community.

@@ -1,0 +1,15 @@
+{
+  "name": "Greenville Triumph SC",
+  "issues": [
+    "Fall 2026"
+  ],
+  "printPage": 2,
+  "artwork": "images/ads/fall26/greenville-triumph.png",
+  "artworkAlt": "Greenville Triumph SC advertisement",
+  "background": "#ffffff",
+  "website": "https://greenvilletriumph.com",
+  "placements": [],
+  "webPlacementApproved": false,
+  "status": "draft",
+  "note": "2026 home match schedule; dates have passed"
+}

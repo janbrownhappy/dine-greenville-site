@@ -1,6 +1,5 @@
 ---
 title: "The Mosaic of Mr. 8"
-slug: "mr-8-albert-roberts-artist"
 section: "Local Art"
 brand: "VINE"
 issue: "Fall 2026"

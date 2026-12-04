@@ -1,6 +1,5 @@
 ---
 title: "Anchored in Purpose: How Josh White Brings Hollywood to the Upstate"
-slug: "josh-white-anchored-productions"
 section: "Local Tracks"
 brand: "VINE"
 issue: "Winter 26/27"
@@ -16,6 +15,7 @@ shortAnswer: "Anchored Productions is a Greenville audio, film and photography s
 facts: [{"label": "Founder", "value": "Josh White"}, {"label": "Services", "value": "Audio, film, photography, editing"}, {"label": "Web", "value": "anchoredproductions.com"}, {"label": "Disclosure", "value": "Anchored Productions is a DINE | VINE production partner"}]
 faq: [{"q": "What does Anchored Productions do?", "a": "Audio, film, photography and editing under one roof."}, {"q": "Where does the name come from?", "a": "Hebrews 6:19, and White's love of the ocean."}]
 disclosure: "Disclosure: Anchored Productions is a production partner of DINE | VINE. Sandpiper Agency, mentioned in this story, presents this issue. [CONFIRM WORDING]"
+status: "draft"
 ---
 
 There's a moment in every creative's life when a seed is planted—something small, seemingly insignificant, that eventually blossoms into a calling. For Josh White, that moment came in 2007, watching Pirates of the Caribbean for the first time. World-renowned film score and music producer Hans Zimmer was responsible for the memorable soundtrack that became more than a song whistled under his breath for decades to come—it became a calling.

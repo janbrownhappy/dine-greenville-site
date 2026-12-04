@@ -1,6 +1,5 @@
 ---
 title: "Meet the Editor: Jade Cahoon"
-slug: "meet-the-editor-jade-cahoon"
 section: "Local Voices"
 brand: "VINE"
 issue: "Fall 2026"

@@ -1,6 +1,5 @@
 ---
 title: "The Song That Started a Season"
-slug: "trans-siberian-orchestra-greenville"
 section: "Local Sound"
 brand: "VINE"
 issue: "Winter 26/27"
@@ -16,6 +15,7 @@ shortAnswer: "Trans-Siberian Orchestra plays Bon Secours Wellness Arena in Green
 facts: [{"label": "Date", "value": "Friday, December 11"}, {"label": "Times", "value": "3 p.m. and 7:30 p.m."}, {"label": "Venue", "value": "Bon Secours Wellness Arena"}, {"label": "Show", "value": "The Ghosts of Christmas Eve"}]
 faq: [{"q": "When is TSO in Greenville?", "a": "Friday, December 11, with shows at 3 p.m. and 7:30 p.m."}, {"q": "Does the tour give to charity?", "a": "At least $1 of every ticket sold benefits local charities."}]
 disclosure: "Written with Sandpiper Agency, presenting partner of the VINE Winter 26/27 issue. [CONFIRM WORDING]"
+status: "draft"
 ---
 
 The song that launched one of winter's most recognizable traditions was first written for a record about war. It was 1995. The members of Savatage were in the studio, and Paul O'Neill had brought them a concept for the album: a story set against the war in Bosnia. Somewhere in that record was an instrumental tied to a night in late December, "Christmas Eve/Sarajevo 12/24." Nobody planned for it to be more than a track. Then it took off. Today it has more than 300 million streams. "That song became the vehicle," says drummer Jeff Plate. The vehicle, it turned out, for Trans-Siberian Orchestra, which Paul launched in 1996.

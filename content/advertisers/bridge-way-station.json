@@ -1,0 +1,17 @@
+{
+  "name": "Bridge Way Station",
+  "issues": [
+    "Winter 26/27"
+  ],
+  "printPage": null,
+  "artwork": "images/ads/bridge.png",
+  "artworkAlt": "Bridge Way Station logo",
+  "background": "#ffffff",
+  "website": "",
+  "placements": [
+    "home-logo-wall"
+  ],
+  "webPlacementApproved": false,
+  "status": "draft",
+  "note": "Logo and name from the homepage mockup. [CONFIRM] web placement and website address."
+}

@@ -1,0 +1,16 @@
+{
+  "name": "Reedy Rides",
+  "issues": [
+    "Fall 2026",
+    "Winter 26/27"
+  ],
+  "printPage": 25,
+  "artwork": "images/ads/fall26/reedy-rides.png",
+  "artworkAlt": "Reedy Rides advertisement",
+  "background": "#ffffff",
+  "website": "https://reedyrides.com",
+  "placements": [],
+  "webPlacementApproved": false,
+  "status": "draft",
+  "note": "2 S. Richardson Street, Downtown Greenville; 864-419-2944"
+}

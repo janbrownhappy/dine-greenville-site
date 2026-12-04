@@ -1,0 +1,40 @@
+---
+// Shown on the preview site only: says this is not the public site, and lists content
+// problems in plain English (the same ones that would stop the production build).
+const reports = import.meta.glob<{ default: { errors: Problem[]; warnings: Problem[] } }>('../generated/content-report.json', { eager: true });
+const report = Object.values(reports)[0]?.default ?? { errors: [], warnings: [] };
+interface Problem { file: string; field: string; message: string }
+const { errors, warnings } = report;
+---
+<div class="preview-banner" role="region" aria-label="Preview site notice">
+  <p><strong>Preview site.</strong> Drafts are shown here. This site is private and hidden from search engines.</p>
+  {(errors.length > 0 || warnings.length > 0) && (
+    <details>
+      <summary>
+        {errors.length > 0 ? `${errors.length} problem${errors.length === 1 ? '' : 's'} to fix before publishing` : 'No problems'}
+        {warnings.length > 0 && ` · ${warnings.length} note${warnings.length === 1 ? '' : 's'}`}
+      </summary>
+      {errors.length > 0 && (
+        <>
+          <p>The live site will not update until these are fixed. Items marked Draft only block once they are set to Published.</p>
+          <ul>{errors.map((e) => <li><code>{e.file}</code>{e.field && <> → <strong>{e.field}</strong></>}: {e.message}</li>)}</ul>
+        </>
+      )}
+      {warnings.length > 0 && (
+        <>
+          <p>Notes (these do not block publishing):</p>
+          <ul>{warnings.map((e) => <li><code>{e.file}</code>{e.field && <> → <strong>{e.field}</strong></>}: {e.message}</li>)}</ul>
+        </>
+      )}
+    </details>
+  )}
+</div>
+
+<style>
+  .preview-banner { background: var(--gold); color: var(--green); padding: var(--space-xs) var(--gutter); font-size: var(--step--1); border-bottom: 2px solid var(--burgundy); }
+  .preview-banner details { margin-top: var(--space-2xs); }
+  .preview-banner summary { cursor: pointer; font-weight: 700; min-height: var(--tap); display: flex; align-items: center; }
+  .preview-banner ul { margin-top: var(--space-xs); padding-left: 1.2em; max-height: 50vh; overflow: auto; }
+  .preview-banner li + li { margin-top: var(--space-2xs); }
+  .preview-banner code { overflow-wrap: anywhere; }
+</style>

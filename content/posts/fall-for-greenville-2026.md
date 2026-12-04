@@ -1,6 +1,5 @@
 ---
 title: "Fall for Greenville 2026: Bigger, Bolder, Better Than Ever"
-slug: "fall-for-greenville-2026"
 section: "Local Event"
 brand: "VINE"
 issue: "Fall 2026"

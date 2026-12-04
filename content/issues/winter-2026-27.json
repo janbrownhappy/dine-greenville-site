@@ -1,0 +1,27 @@
+{
+  "title": "VINE Winter 26/27",
+  "issue": "Winter 26/27",
+  "brand": "VINE",
+  "volume": "[PLACEHOLDER]",
+  "season": "Winter 26/27",
+  "sortDate": "2026-12-01",
+  "cover": "images/stories/cover.jpg",
+  "coverAlt": "VINE Winter 26/27 cover: Craig Ragsdale painting of geese in flight against a gold sunburst",
+  "coverPhotography": "",
+  "presentedBy": "Sandpiper Agency",
+  "headline": "Made to share, this winter in the Upstate",
+  "dek": "Greenville arts, culture and the people behind them. Featuring artist Craig Ragsdale, filmmaker Nigel Butler and The Gift Edit.",
+  "flipbookUrl": "[PLACEHOLDER]",
+  "stories": [
+    "neighborhood-cancer-connection-greenville",
+    "nigel-butler-last-sunday-of-high-school",
+    "greenville-roller-derby",
+    "maymont-greenville-main-street",
+    "josh-white-anchored-productions",
+    "trans-siberian-orchestra-greenville",
+    "upstate-sc-local-gift-guide",
+    "jordan-surrett-green-arc"
+  ],
+  "sponsored": [],
+  "status": "draft"
+}

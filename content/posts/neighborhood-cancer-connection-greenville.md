@@ -1,6 +1,5 @@
 ---
 title: "A Day Off From Cancer"
-slug: "neighborhood-cancer-connection-greenville"
 section: "Local Hearts"
 brand: "VINE"
 issue: "Winter 26/27"
@@ -16,6 +15,7 @@ shortAnswer: "Neighborhood Cancer Connection is a Greenville nonprofit service t
 facts: [{"label": "Serving Greenville since", "value": "1965"}, {"label": "Cost to clients", "value": "Free"}, {"label": "Programs", "value": "Resource and Aid, Wellness, community care coordinator"}, {"label": "Gallery", "value": "Open to the public during office hours"}]
 faq: [{"q": "How much does it cost?", "a": "Neighborhood Cancer Connection charges no fees for its services."}, {"q": "How do I get help with bills and supplies?", "a": "Resource and Aid is open to anyone who arrives with a short referral form from their oncologist."}, {"q": "How can I help?", "a": "Donate, volunteer, or bring items such as Ensure. Options are on the organization's website."}]
 disclosure: "Written with Sandpiper Agency, presenting partner of the VINE Winter 26/27 issue. [CONFIRM WORDING]"
+status: "draft"
 ---
 
 For more than half a century, Neighborhood Cancer Connection has offered Upstate families free care, comfort, and community through the hardest season of their lives. This winter, that care arrives in hand-filled bags, warm meals, and a garden that will stay open year-round.

@@ -1,0 +1,585 @@
+# Pages CMS editor for DINE | VINE greenville. Docs: https://pagescms.org/docs/configuration/
+# Every save is a commit. New items start as Draft; only Published items appear on the live site.
+
+media:
+  - name: images
+    label: Photos
+    input: images
+    output: /images
+    categories: [image]
+    extensions: [jpg, jpeg, png, webp, avif]
+    rename: safe
+
+settings:
+  content:
+    merge: true          # keep fields this form does not show (e.g. review notes added in Git)
+  commit:
+    identity: user       # commits show the editor's name
+  config: true
+
+components:
+  status:
+    name: status
+    label: Status
+    type: select
+    required: true
+    default: draft
+    description: Draft items show only on the private preview site. Choose Published to put this on the live site.
+    options:
+      values:
+        - { value: draft, label: Draft }
+        - { value: published, label: Published }
+
+  brand:
+    name: brand
+    label: Brand
+    type: select
+    required: true
+    default: VINE
+    description: DINE is dining. VINE is arts and culture.
+    options:
+      values: [DINE, VINE]
+
+  seoTitle:
+    name: seoTitle
+    label: Search title
+    type: string
+    required: true
+    description: The title shown in Google and on social shares. Aim for 60 characters or fewer.
+    options: { maxlength: 70 }
+
+  metaDescription:
+    name: metaDescription
+    label: Search description
+    type: text
+    required: true
+    description: One or two sentences for Google and social shares. Aim for 160 characters or fewer.
+    options: { maxlength: 200 }
+
+  shortAnswer:
+    name: shortAnswer
+    label: The short answer
+    type: text
+    required: true
+    description: Two or three plain sentences that answer "what is this, where, when?". Shown in a box near the top and used by search and AI answer engines.
+
+  facts:
+    name: facts
+    label: Key facts
+    type: object
+    description: Short label and value pairs, e.g. Address / 233 N Main St.
+    list:
+      collapsible: { collapsed: true, summary: '{label}: {value}' }
+    fields:
+      - { name: label, label: Label, type: string, required: true }
+      - { name: value, label: Value, type: string, required: true }
+
+  faq:
+    name: faq
+    label: Common questions
+    type: object
+    description: Questions a reader might type into Google. Each answer must match the story.
+    list:
+      collapsible: { collapsed: true, summary: '{q}' }
+    fields:
+      - { name: q, label: Question, type: string, required: true }
+      - { name: a, label: Answer, type: text, required: true }
+
+  gallery:
+    name: gallery
+    label: More photos
+    type: object
+    description: Extra photos shown after the story text, each with its own description and credit.
+    list:
+      collapsible: { collapsed: true, summary: '{alt}' }
+    fields:
+      - { name: image, label: Photo, type: image, required: true, options: { path: images/uploads } }
+      - { name: alt, label: Photo description (alt text), type: string, required: true, description: What is in the photo, for readers who cannot see it. }
+      - { name: credit, label: Photo credit, type: string, required: true, description: 'Photographer or source, e.g. "Courtesy of Mr. 8".' }
+
+content:
+  # ---------------- Magazine ----------------
+  - name: magazine
+    label: Magazine
+    type: group
+    items:
+      - name: stories
+        label: Stories
+        icon: News01
+        type: collection
+        path: content/posts
+        filename:
+          template: '{primary}.md'
+          field: create
+        operations: { rename: false }   # web addresses change only with a redirect (site manager)
+        create: { label: Add a story }
+        view:
+          fields: [title, issue, status, date]
+          primary: title
+          search: [title, author, dek]
+          default: { sort: date, order: desc }
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+            description: >-
+              The headline. When you first save, the web address is made from it
+              (dine-greenville.info/stories/your-title). Changing the title later does not change the address.
+              To change the address of a published story, ask the site manager: it needs a redirect.
+          - { name: status, component: status }
+          - { name: brand, component: brand }
+          - name: section
+            label: Section
+            type: select
+            required: true
+            description: The small label above the headline. Ask the manager to add a new section.
+            options:
+              values:
+                - Local Art
+                - Local Aesthetic
+                - Local Craft
+                - Local Design
+                - Local Event
+                - Local Film
+                - Local Hearts
+                - Local League
+                - Local Sound
+                - Local Tracks
+                - Local Voices
+                - Local Writer
+                - The Gift Edit
+                - Dining
+                - Recipe
+          - name: issue
+            label: Issue
+            type: reference
+            description: The print issue this story ran in. Leave empty for web-only stories.
+            options:
+              collection: issues
+              value: '{fields.issue}'
+              label: '{fields.title}'
+          - name: author
+            label: Author
+            type: string
+            required: true
+          - name: date
+            label: Publish date
+            type: date
+            required: true
+            options: { format: yyyy-MM-dd }
+          - name: updated
+            label: Updated date
+            type: date
+            description: Only if the story was changed in a meaningful way after publishing.
+            default: ''
+            options: { format: yyyy-MM-dd }
+          - name: dek
+            label: Dek (one-line summary)
+            type: text
+            required: true
+            description: One sentence under the headline. Also shown on story cards.
+          - name: image
+            label: Main photo
+            type: image
+            required: true
+            description: Upload the full-size photo straight from your phone or camera. The site resizes it.
+            options: { path: images/uploads }
+          - name: imageAlt
+            label: Photo description (alt text)
+            type: string
+            required: true
+            description: What is in the photo, for readers who cannot see it. Don't start with "Photo of".
+          - name: imageCredit
+            label: Photo credit
+            type: string
+            required: true
+            description: Photographer or source. Shown under the photo.
+          - name: imageFocus
+            label: Photo focus point
+            type: select
+            description: Where the important part of the photo is (usually a face). Story cards crop around it.
+            default: center 25%
+            options:
+              values:
+                - { value: center 25%, label: Upper middle (default) }
+                - { value: center top, label: Top }
+                - { value: center center, label: Center }
+                - { value: center bottom, label: Bottom }
+                - { value: left center, label: Left }
+                - { value: right center, label: Right }
+          - { name: shortAnswer, component: shortAnswer }
+          - { name: facts, component: facts }
+          - name: body
+            label: Story text
+            type: rich-text
+            required: true
+            description: Use Heading 2 for section breaks. Add photos under More photos, not in the text.
+            options:
+              media: false
+          - { name: gallery, component: gallery }
+          - name: disclosure
+            label: Disclosure
+            type: text
+            description: Required if a partner, advertiser or sponsor is involved, e.g. "Written with Sandpiper Agency, presenting partner of this issue."
+          - { name: faq, component: faq }
+          - name: related
+            label: Related stories
+            type: reference
+            description: Optional. Otherwise the site picks stories from the same issue.
+            options:
+              collection: stories
+              multiple: true
+              max: 3
+              label: '{fields.title}'
+          - name: sponsorSlot
+            label: Sponsor slot
+            type: reference
+            description: Optional. One advertiser shown on this story, labeled "Advertisement". It appears only if the advertiser is Published and approved for web.
+            options:
+              collection: advertisers
+              label: '{fields.name}'
+          - { name: seoTitle, component: seoTitle }
+          - { name: metaDescription, component: metaDescription }
+          - name: reviewNote
+            label: Review note (not shown on the site)
+            type: text
+            description: Anything still to confirm. The live site will not publish a story while this is filled in.
+
+      - name: sponsored
+        label: Sponsored stories
+        icon: Megaphone01
+        type: collection
+        path: content/sponsored
+        filename:
+          template: '{primary}.md'
+          field: create
+        operations: { rename: false }   # web addresses change only with a redirect (site manager)
+        create: { label: Add a sponsored story }
+        view:
+          fields: [title, sponsor, status, date]
+          primary: title
+          default: { sort: date, order: desc }
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+            description: The web address is made from the title when you first save. To change a published address, ask the site manager.
+          - { name: status, component: status }
+          - name: sponsored
+            label: Sponsored
+            type: boolean
+            default: true
+            hidden: true
+          - name: sponsor
+            label: Sponsor name
+            type: string
+            required: true
+            description: Shown as "Sponsored content · from [name]" above the headline.
+          - name: section
+            label: Section
+            type: string
+            default: Sponsored
+            hidden: true
+          - { name: brand, component: brand }
+          - name: issue
+            label: Issue
+            type: reference
+            options:
+              collection: issues
+              value: '{fields.issue}'
+              label: '{fields.title}'
+          - { name: author, label: Author, type: string, required: true, description: Usually the business name. }
+          - { name: date, label: Publish date, type: date, required: true, options: { format: yyyy-MM-dd } }
+          - { name: dek, label: Dek (one-line summary), type: text, required: true }
+          - { name: image, label: Main photo, type: image, required: true, options: { path: images/uploads } }
+          - { name: imageAlt, label: Photo description (alt text), type: string, required: true }
+          - { name: imageCredit, label: Photo credit, type: string, required: true }
+          - { name: shortAnswer, component: shortAnswer }
+          - { name: facts, component: facts }
+          - name: body
+            label: Story text
+            type: rich-text
+            required: true
+            options: { media: false }
+          - { name: gallery, component: gallery }
+          - name: disclosure
+            label: Disclosure
+            type: text
+            required: true
+            default: Sponsored content.
+            description: Says who paid for and supplied this story.
+          - { name: faq, component: faq }
+          - { name: seoTitle, component: seoTitle }
+          - { name: metaDescription, component: metaDescription }
+          - name: reviewNote
+            label: Review note (not shown on the site)
+            type: text
+            description: The live site will not publish while this is filled in.
+
+      - name: issues
+        label: Issues and flipbooks
+        icon: Book02
+        type: collection
+        path: content/issues
+        filename: '{primary}.json'
+        create: { label: Add an issue }
+        view:
+          fields: [title, status, sortDate]
+          primary: title
+          default: { sort: sortDate, order: desc }
+        fields:
+          - { name: title, label: Issue title, type: string, required: true, description: 'e.g. VINE Winter 26/27' }
+          - name: issue
+            label: Short issue name
+            type: string
+            required: true
+            description: 'e.g. Winter 26/27. Stories use this to say which issue they ran in. Do not change it once stories use it.'
+          - { name: status, component: status }
+          - { name: brand, component: brand }
+          - { name: volume, label: Volume, type: string }
+          - { name: sortDate, label: Issue date, type: date, required: true, description: Sorts the issues; the newest is first. Use the first day of the issue's season., options: { format: yyyy-MM-dd } }
+          - { name: cover, label: Cover image, type: image, required: true, options: { path: images/uploads } }
+          - { name: coverAlt, label: Cover description (alt text), type: string, required: true }
+          - { name: coverPhotography, label: Cover credit, type: string }
+          - { name: presentedBy, label: Presented by, type: string, description: Presenting partner, if any. }
+          - { name: headline, label: Homepage headline, type: string, description: Used when this issue is the homepage issue. }
+          - { name: dek, label: Homepage summary, type: text }
+          - { name: flipbookUrl, label: Flipbook link, type: string, description: The full Publuu link, starting with https://, pattern: { regex: '^(https://.+|\[PLACEHOLDER\])?$', message: Paste the full link, starting with https:// } }
+          - name: stories
+            label: Stories in this issue
+            type: reference
+            description: In the order they should appear.
+            options: { collection: stories, multiple: true, label: '{fields.title}' }
+          - name: sponsored
+            label: Sponsored stories in this issue
+            type: reference
+            options: { collection: sponsored, multiple: true, label: '{fields.title}' }
+          - { name: note, label: Note (not shown on the site), type: text }
+
+  # ---------------- Listings ----------------
+  - name: listings
+    label: Listings
+    type: group
+    items:
+      - name: events
+        label: Events
+        icon: Calendar03
+        type: collection
+        path: content/events
+        filename: '{date}-{primary}.json'
+        create: { label: Add an event }
+        view:
+          fields: [name, date, status, verified]
+          primary: name
+          default: { sort: date, order: asc }
+        fields:
+          - { name: name, label: Event name, type: string, required: true }
+          - { name: status, component: status }
+          - { name: date, label: Date, type: date, required: true, description: Events move to "Past events" automatically the day after they end., options: { format: yyyy-MM-dd } }
+          - { name: endDate, label: End date, type: date, default: '', description: Only for events that run more than one day., options: { format: yyyy-MM-dd } }
+          - { name: time, label: Time, type: string, description: 'e.g. 7-11 PM, or 3 PM and 7:30 PM' }
+          - { name: venue, label: Venue, type: string, required: true }
+          - { name: address, label: Street address, type: string, description: 'e.g. 400 Scottswood Rd, Taylors, SC 29687' }
+          - { name: description, label: Short description, type: text }
+          - { name: url, label: Tickets or info link, type: string, pattern: { regex: '^(https?://.+)?$', message: Paste the full link, starting with https:// } }
+          - name: story
+            label: Related story
+            type: reference
+            options: { collection: stories, label: '{fields.title}' }
+          - name: verified
+            label: Details verified
+            type: boolean
+            default: false
+            description: Tick only after checking date, time and venue with the organizer or print issue. Verified events are sent to Google as events.
+          - { name: source, label: Source (not shown on the site), type: string, description: Where the details came from. }
+          - { name: note, label: Note (not shown on the site), type: text }
+
+      - name: guides
+        label: Guides
+        icon: Map01
+        type: collection
+        path: content/guides
+        filename:
+          template: '{primary}.md'
+          field: create
+        operations: { rename: false }   # web addresses change only with a redirect (site manager)
+        create: { label: Add a guide }
+        view:
+          fields: [title, status, updated]
+          primary: title
+        fields:
+          - { name: title, label: Title, type: string, required: true, description: 'e.g. Best Brunch. The web address is made from it.' }
+          - { name: status, component: status }
+          - { name: brand, component: brand }
+          - { name: dek, label: Dek (one-line summary), type: text, required: true }
+          - { name: image, label: Main photo, type: image, options: { path: images/uploads } }
+          - { name: imageAlt, label: Photo description (alt text), type: string }
+          - { name: imageCredit, label: Photo credit, type: string }
+          - { name: shortAnswer, component: shortAnswer }
+          - name: sponsor
+            label: Presented by (sponsor)
+            type: reference
+            description: Optional. Shows "Presented by" with the advertiser's logo, if the advertiser is Published and approved for web.
+            options: { collection: advertisers, label: '{fields.name}' }
+          - { name: updated, label: Last updated, type: date, default: '', options: { format: yyyy-MM-dd } }
+          - { name: body, label: Introduction, type: rich-text, options: { media: false } }
+          - name: places
+            label: Places
+            type: object
+            list:
+              collapsible: { collapsed: true, summary: '{name}' }
+            fields:
+              - { name: name, label: Name, type: string, required: true }
+              - { name: neighborhood, label: Neighborhood or town, type: string }
+              - { name: address, label: Street address, type: string }
+              - { name: description, label: Why it's here, type: text }
+              - { name: url, label: Website, type: string }
+          - { name: faq, component: faq }
+          - { name: seoTitle, component: seoTitle }
+          - { name: metaDescription, component: metaDescription }
+
+      - name: pickup
+        label: Pickup locations
+        icon: Location01
+        type: file
+        path: content/pickup-locations.json
+        list: true
+        fields:
+          - { name: name, label: Business name, type: string, required: true }
+          - { name: address, label: Street address, type: string, required: true }
+          - { name: city, label: Town, type: string, required: true }
+          - { name: zip, label: ZIP code, type: string }
+          - { name: note, label: Note for readers, type: string, description: 'e.g. "Ask at the host stand"' }
+
+  # ---------------- Advertisers ----------------
+  - name: advertisers
+    label: Advertisers and sponsors
+    icon: Store01
+    type: collection
+    path: content/advertisers
+    filename: '{primary}.json'
+    create: { label: Add an advertiser }
+    view:
+      fields: [name, status, webPlacementApproved]
+      primary: name
+      default: { sort: name, order: asc }
+    fields:
+      - { name: name, label: Business name, type: string, required: true }
+      - { name: status, component: status }
+      - name: webPlacementApproved
+        label: Approved for web
+        type: boolean
+        default: false
+        description: Tick only when the advertiser's buy includes the website. Nothing shows online until this is ticked and Status is Published.
+      - name: issues
+        label: Issues
+        type: string
+        list: true
+        description: 'Short issue names, e.g. Winter 26/27'
+      - { name: printPage, label: Print page, type: number }
+      - { name: artwork, label: Logo or ad artwork, type: image, options: { path: images/ads } }
+      - { name: artworkAlt, label: Artwork description (alt text), type: string, description: 'e.g. "Scoundrel logo"' }
+      - { name: background, label: Background color behind the logo, type: string, default: '#ffffff', pattern: { regex: '^#[0-9a-fA-F]{6}$', message: 'Use a color code like #ffffff' } }
+      - { name: website, label: Website, type: string, pattern: { regex: '^(https?://.+)?$', message: Paste the full link, starting with https:// } }
+      - name: placements
+        label: Where it can appear
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: home-logo-wall, label: Homepage advertiser logos }
+            - { value: story-slot, label: Story sponsor slot }
+            - { value: guide-sponsor, label: Guide "Presented by" }
+      - { name: note, label: Note (not shown on the site), type: text }
+
+  # ---------------- Site ----------------
+  - name: site
+    label: Site
+    type: group
+    items:
+      - name: home
+        label: Homepage
+        icon: Home01
+        type: file
+        path: content/settings/home.json
+        fields:
+          - name: heroIssue
+            label: Homepage issue
+            type: reference
+            required: true
+            description: The issue featured at the top of the homepage.
+            options: { collection: issues, label: '{fields.title}' }
+          - { name: heroLabel, label: Label above the headline, type: string, description: 'e.g. VINE Winter 26/27 · New issue' }
+          - name: featuredStories
+            label: Featured stories
+            type: reference
+            description: Optional. Leave empty to show the homepage issue's stories in order.
+            options: { collection: stories, multiple: true, max: 8, label: '{fields.title}' }
+          - name: spotlight
+            label: Spotlight quote
+            type: object
+            fields:
+              - { name: label, label: Label, type: string, description: 'e.g. Spotlight · Local Film' }
+              - { name: quote, label: Quote, type: text, required: true, description: Copy it exactly from the story. }
+              - { name: attribution, label: Who said it, type: string, required: true }
+              - name: story
+                label: Story it comes from
+                type: reference
+                options: { collection: stories, label: '{fields.title}' }
+              - { name: buttonText, label: Button text, type: string }
+              - { name: image, label: Photo, type: image, options: { path: images/uploads } }
+              - { name: imageAlt, label: Photo description (alt text), type: string }
+          - name: advertiseBanner
+            label: Advertise banner
+            type: object
+            fields:
+              - { name: title, label: Headline, type: string }
+              - { name: text, label: Text, type: string, description: Only use numbers you can back up. }
+
+      - name: pages
+        label: Pages
+        icon: File01
+        type: collection
+        path: content/pages
+        operations: { create: false, delete: false, rename: false }
+        view:
+          fields: [title, status]
+          primary: title
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: status, component: status }
+          - { name: seoTitle, component: seoTitle }
+          - { name: metaDescription, component: metaDescription }
+          - { name: body, label: Page text, type: rich-text, options: { media: false } }
+
+      - name: settings
+        label: Site settings
+        icon: Settings01
+        type: file
+        path: content/settings/site.json
+        fields:
+          - { name: name, label: Site name, type: string, required: true }
+          - { name: shortName, label: Short name, type: string }
+          - { name: tagline, label: Tagline, type: string, description: Shown in the footer. }
+          - { name: email, label: Contact email, type: string, required: true }
+          - { name: phone, label: Phone, type: string, description: Shown in the footer and contact page. Leave empty to hide. }
+          - { name: phoneNote, label: Phone note (not shown on the site), type: string }
+          - name: address
+            label: Mailing address
+            type: object
+            description: Leave the street empty to hide the address everywhere.
+            fields:
+              - { name: street, label: Street, type: string }
+              - { name: locality, label: Town, type: string }
+              - { name: region, label: State, type: string }
+              - { name: postalCode, label: ZIP code, type: string }
+              - { name: note, label: Note (not shown on the site), type: string }
+          - name: social
+            label: Social links
+            type: object
+            list: true
+            fields:
+              - { name: label, label: Name, type: string, description: 'e.g. Instagram' }
+              - { name: url, label: Link, type: string, pattern: { regex: '^https://.+$', message: Paste the full link, starting with https:// } }

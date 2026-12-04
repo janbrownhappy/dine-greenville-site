@@ -1,0 +1,51 @@
+---
+// Responsive image from an editor-supplied path. Outputs AVIF and WebP with srcset,
+// explicit width/height (no layout shift), and lazy loading unless marked priority.
+import { Picture } from 'astro:assets';
+import { resolveImage, widthsFor } from '../lib/images';
+import { isPreview } from '../lib/env';
+
+interface Props {
+  src: string;
+  alt: string;
+  sizes: string;
+  widths?: number[];
+  priority?: boolean;
+  focus?: string;      // object-position for cropped images
+  class?: string;
+}
+const { src, alt, sizes, widths = [360, 540, 720, 960, 1200, 1600], priority = false, focus, class: cls } = Astro.props;
+const meta = resolveImage(src);
+if (!meta && !isPreview) throw new Error(`Image not found: "${src}". Check the image path.`);
+---
+{meta ? (
+  <Picture
+    src={meta}
+    alt={alt}
+    widths={widthsFor(meta, widths)}
+    sizes={sizes}
+    formats={['avif', 'webp']}
+    fallbackFormat="jpg"
+    loading={priority ? 'eager' : 'lazy'}
+    decoding={priority ? 'sync' : 'async'}
+    fetchpriority={priority ? 'high' : undefined}
+    class={cls}
+    style={focus ? `object-position: ${focus}` : undefined}
+  />
+) : (
+  <div class={`img-missing ${cls ?? ''}`} role="img" aria-label={alt}>Missing image: {src || '(none chosen)'}</div>
+)}
+
+<style>
+  .img-missing {
+    display: grid;
+    place-items: center;
+    min-height: 200px;
+    padding: var(--space-m);
+    background: repeating-linear-gradient(45deg, var(--tan), var(--tan) 10px, var(--cream) 10px, var(--cream) 20px);
+    border: 2px dashed var(--burgundy);
+    color: var(--burgundy);
+    font-weight: 700;
+    text-align: center;
+  }
+</style>

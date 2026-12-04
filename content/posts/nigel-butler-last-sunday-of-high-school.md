@@ -1,6 +1,5 @@
 ---
 title: "The Human Side of Filmmaking"
-slug: "nigel-butler-last-sunday-of-high-school"
 section: "Local Film"
 brand: "VINE"
 issue: "Winter 26/27"
@@ -15,6 +14,7 @@ metaDescription: "The filmmaker behind The Last Sunday of High School, shot in t
 shortAnswer: "The Last Sunday of High School is a feature film by Nigel Butler, shot entirely in the Upstate on a budget of just $5,000. It follows four friends the day after graduation and is available on Apple TV, Amazon Prime Video, DVD and Blu-ray."
 facts: [{"label": "Filmmaker", "value": "Nigel Butler, Butler Media Productions"}, {"label": "Budget", "value": "$5,000"}, {"label": "Where to watch", "value": "Apple TV, Amazon Prime Video, DVD, Blu-ray"}, {"label": "Next film", "value": "King Jimmy"}]
 faq: [{"q": "Where was it filmed?", "a": "Entirely in the Upstate, with a cast and crew of South Carolina talent."}, {"q": "Why does it look like an old home video?", "a": "Butler shot it in a 4:3 frame to capture a feeling of timelessness and nostalgia."}]
+status: "draft"
 ---
 
 Nigel Butler is not in a hurry.

@@ -1,6 +1,5 @@
 ---
 title: "A Life Written in Stories"
-slug: "jordan-surrett-green-arc"
 section: "Local Writer"
 brand: "VINE"
 issue: "Winter 26/27"
@@ -16,6 +15,7 @@ shortAnswer: "Jordan Surrett is an Upstate writer, songwriter and the founder of
 facts: [{"label": "Company", "value": "Green Arc Properties"}, {"label": "In real estate since", "value": "2006"}, {"label": "Also", "value": "Writer and songwriter"}]
 faq: [{"q": "What is Green Arc Properties?", "a": "Surrett's company, which brings real estate, mortgage and insurance together under one roof."}, {"q": "Where is his poem?", "a": "Room for One More appears in the VINE Winter 26/27 print and flipbook edition."}]
 disclosure: "Written with Sandpiper Agency, presenting partner of the VINE Winter 26/27 issue. [CONFIRM WORDING]"
+status: "draft"
 ---
 
 For Jordan Surrett, business and creativity have always belonged in the same conversation. From childhood poems to building a lasting presence in the Upstate, he follows the stories people carry and the possibilities that come with asking one more question.
