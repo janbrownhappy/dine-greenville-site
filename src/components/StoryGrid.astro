@@ -1,0 +1,17 @@
+---
+import StoryCard from './StoryCard.astro';
+import type { Story } from '../lib/content';
+interface Props { stories: Story[]; columns?: 3 | 4; headingLevel?: 'h2' | 'h3'; priorityCount?: number }
+const { stories, columns = 3, headingLevel = 'h3', priorityCount = 0 } = Astro.props;
+---
+<div class={`story-grid story-grid--${columns}`}>
+  {stories.map((s, i) => <StoryCard story={s} headingLevel={headingLevel} priority={i < priorityCount} />)}
+</div>
+
+<style>
+  /* 1 column on phones, 2 on tablets, 3-4 on desktop */
+  .story-grid { display: grid; gap: var(--space-xl) var(--space-l); grid-template-columns: 1fr; }
+  @media (min-width: 36rem) { .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 60rem) { .story-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 75rem) { .story-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+</style>

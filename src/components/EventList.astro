@@ -1,0 +1,74 @@
+---
+import { storyUrl, isVisible } from '../lib/content';
+import { formatDate, isRealDate } from '../lib/dates';
+import { isPreview } from '../lib/env';
+import { lastDay, type Event } from '../lib/events';
+import { getEntry } from 'astro:content';
+
+interface Props { events: Event[]; past?: boolean; headingLevel?: 'h2' | 'h3' }
+const { events, past = false, headingLevel = 'h3' } = Astro.props;
+const H = headingLevel;
+
+const rows = await Promise.all(events.map(async (e) => {
+  const story = e.data.story ? await getEntry('stories', e.data.story) : undefined;
+  return { e, story: story && isVisible(story) ? story : undefined };
+}));
+const dayParts = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d));
+  return {
+    dow: dt.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' }),
+    mon: dt.toLocaleDateString('en-US', { month: 'short', timeZone: 'UTC' }),
+    day: d,
+  };
+};
+---
+<ul class:list={['events', { 'events--past': past }]} role="list">
+  {rows.map(({ e, story }) => {
+    const p = dayParts(e.data.date);
+    const range = isRealDate(e.data.endDate) && e.data.endDate !== e.data.date
+      ? `${formatDate(e.data.date, { month: 'long', day: 'numeric' })} to ${formatDate(e.data.endDate)}`
+      : formatDate(e.data.date, { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    return (
+      <li class="event" data-last-day={lastDay(e)}>
+        <div class="event__date" aria-hidden="true">
+          <span class="event__dow">{p.dow}</span>
+          <span class="event__day">{p.day}</span>
+          <span class="event__mon">{p.mon}</span>
+        </div>
+        <div class="event__info">
+          <H class="event__name">{e.data.url ? <a href={e.data.url} rel="noopener">{e.data.name}</a> : e.data.name}</H>
+          <p class="event__meta">
+            <time datetime={e.data.date}>{range}</time>
+            {e.data.time && <> · {e.data.time}</>}
+          </p>
+          <p class="event__meta">{e.data.venue}{e.data.address && <>, {e.data.address}</>}</p>
+          {e.data.description && <p class="event__desc">{e.data.description}</p>}
+          {story && <p class="event__story"><a href={storyUrl(story.id)}>Read the story: {story.data.title}</a></p>}
+          {isPreview && (!e.data.verified || e.data.status === 'draft') && (
+            <p class="event__flags">{e.data.status === 'draft' && <span>Draft</span>}{!e.data.verified && <span>Not verified</span>}</p>
+          )}
+        </div>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .events { list-style: none; padding: 0; display: grid; gap: 0; }
+  .event { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--space-m); padding-block: var(--space-m); border-top: 1px solid var(--rule); }
+  .event:last-child { border-bottom: 1px solid var(--rule); }
+  .event__date { display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--green); color: var(--cream); padding: var(--space-xs) 0; line-height: 1.1; align-self: start; }
+  .events--past .event__date { background: var(--tan); color: var(--muted); }
+  .event__dow, .event__mon { font-size: var(--label); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; }
+  .event__day { font-family: var(--font-display); font-size: var(--step-2); font-weight: 700; }
+  .event__name { font-size: var(--step-1); }
+  .event__name a { color: var(--ink); }
+  .event__meta { font-size: var(--step--1); color: var(--text-muted); margin-top: var(--space-2xs); }
+  .event__desc { margin-top: var(--space-xs); }
+  .event__story { margin-top: var(--space-2xs); }
+  .event__story a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; }
+  .event__flags { display: flex; gap: var(--space-xs); margin-top: var(--space-xs); }
+  .event__flags span { font-size: var(--label); font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; background: var(--gold); color: var(--green); padding: 0 var(--space-xs); }
+  .event.is-over { display: none; }
+</style>

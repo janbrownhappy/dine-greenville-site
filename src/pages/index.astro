@@ -1,62 +1,229 @@
 ---
-// Phase 1 shell: hero only. Issue stories, events, guides and the rest arrive in Phase 3.
-import { Image } from 'astro:assets';
+import { getCollection, getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import cover from '../../images/stories/cover.jpg';
+import Img from '../components/Img.astro';
+import StoryGrid from '../components/StoryGrid.astro';
+import EventList from '../components/EventList.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { getIssues, getStories, isVisible, storyUrl } from '../lib/content';
+import { getEvents } from '../lib/events';
 import { site } from '../site';
+import home from '../../content/settings/home.json';
+import pickup from '../../content/pickup-locations.json';
+
+const refId = (v?: string) => (v ?? '').split('/').pop()!.replace(/\.(md|json)$/, '');
+
+// Hero issue: the one chosen on the Homepage form, or the newest published issue.
+const issues = await getIssues();
+const chosen = await getEntry('issues', refId(home.heroIssue));
+const issue = chosen && isVisible(chosen) ? chosen : issues[0];
+
+const allStories = await getStories();
+const byId = new Map(allStories.map((s) => [s.id, s]));
+const featuredIds = (home.featuredStories as string[]).map(refId);
+const issueStories = (featuredIds.length ? featuredIds : issue?.data.stories ?? [])
+  .map((id) => byId.get(id))
+  .filter((s) => !!s);
+
+const { upcoming } = await getEvents();
+const events = upcoming.slice(0, 6);
+
+const guides = (await getCollection('guides')).filter(isVisible);
+
+const spot = home.spotlight;
+const spotStory = spot?.story ? byId.get(refId(spot.story)) : undefined;   // only if that story is visible
+
+const ads = (await getCollection('advertisers'))
+  .filter((a) => isVisible(a) && a.data.webPlacementApproved && a.data.artwork && a.data.placements.includes('home-logo-wall'))
+  .sort((a, b) => a.data.name.localeCompare(b.data.name));
+
+const flipbook = issue?.data.flipbookUrl?.startsWith('https://') ? issue.data.flipbookUrl : undefined;
+const pickupCount = (pickup as unknown[]).length;
 ---
 <BaseLayout
   title={site.name}
-  description="DINE | VINE greenville: Greenville, SC dining, arts and culture, in print and online. Read the VINE Winter 26/27 issue."
+  description={issue
+    ? `DINE | VINE greenville: Greenville, SC dining, arts and culture in print and online. Read ${issue.data.title}.`
+    : 'DINE | VINE greenville: Greenville, SC dining, arts and culture in print and online.'}
 >
-  <section class="hero on-dark" aria-labelledby="hero-title">
-    <div class="container hero__inner">
-      <div class="hero__text">
-        <p class="label">VINE Winter 26/27 · New issue</p>
-        <h1 id="hero-title">Made to share, this winter in the Upstate</h1>
-        <p class="hero__dek">Greenville arts, culture and the people behind them. Featuring artist Craig Ragsdale, filmmaker Nigel Butler and The Gift Edit.</p>
-        <p class="hero__credit">Presented by Sandpiper Agency.</p>
-        <div class="hero__actions">
-          <a class="btn btn--gold" href="/magazine">Read the Issue</a>
-          <a class="btn btn--ghost-light" href="/dine">See DINE, our dining magazine</a>
+  {issue ? (
+    <section class="hero on-dark" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <p class="label">{home.heroLabel || issue.data.title}</p>
+          <h1 id="hero-title">{issue.data.headline || issue.data.title}</h1>
+          {issue.data.dek && <p class="hero__dek">{issue.data.dek}</p>}
+          {issue.data.presentedBy && <p class="hero__credit">Presented by {issue.data.presentedBy}.</p>}
+          <div class="hero__actions">
+            {flipbook
+              ? <a class="btn btn--gold" href={flipbook} target="_blank" rel="noopener" data-analytics="flipbook-open" data-issue={issue.data.title}>Read the Issue<span class="visually-hidden"> (flipbook, opens in a new tab)</span></a>
+              : <a class="btn btn--gold" href={issueStories.length ? '#issue-stories' : `/magazine#${issue.id}`}>Read the Issue</a>}
+            <a class="btn btn--ghost-light" href="/dine">See DINE, our dining magazine</a>
+          </div>
+        </div>
+        <figure class="hero__cover">
+          <Img src={issue.data.cover} alt={issue.data.coverAlt} priority
+            sizes="(min-width: 60rem) 420px, (min-width: 48rem) 40vw, 70vw" widths={[280, 420, 640, 840]} />
+        </figure>
+      </div>
+    </section>
+  ) : (
+    <section class="hero hero--plain on-dark" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 id="hero-title">Greenville dining, arts and culture</h1>
+        <p class="hero__dek">{site.tagline}</p>
+      </div>
+    </section>
+  )}
+
+  {issueStories.length > 0 && (
+    <section class="section" id="issue-stories" aria-labelledby="issue-title">
+      <div class="container">
+        <h2 id="issue-title">Inside {issue ? `the ${issue.data.season || issue.data.title} issue` : 'the latest issue'}</h2>
+        <div class="section__body"><StoryGrid stories={issueStories} columns={4} /></div>
+        <p class="section__more"><a href="/stories">All stories</a></p>
+      </div>
+    </section>
+  )}
+
+  {events.length > 0 && (
+    <section class="section" aria-labelledby="events-title">
+      <div class="container narrow">
+        <h2 id="events-title">Coming up in the Upstate</h2>
+        <div class="section__body"><EventList events={events} /></div>
+        <p class="section__more"><a href="/events">See all events</a></p>
+      </div>
+    </section>
+  )}
+
+  {guides.length > 0 && (
+    <section class="section" aria-labelledby="guides-title">
+      <div class="container">
+        <h2 id="guides-title">Where to go in Greenville</h2>
+        <ul class="guides" role="list">
+          {guides.map((g) => (
+            <li class="guide">
+              <p class="label">{g.data.brand} guide</p>
+              <h3><a href={`/guides/${g.id}`}>{g.data.title}</a></h3>
+              <p>{g.data.dek}</p>
+              {g.data.status === 'draft' && <p class="draft-flag">Draft</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  {spot && spotStory && (
+    <section class="section spotlight" aria-labelledby="spotlight-label">
+      <div class="container spotlight__inner">
+        {spot.image && (
+          <div class="spotlight__media">
+            <Img src={spot.image} alt={spot.imageAlt || ''} sizes="(min-width: 48rem) 560px, 92vw" widths={[400, 560, 800]} focus="center 30%" />
+          </div>
+        )}
+        <div class="spotlight__text">
+          <p class="label" id="spotlight-label">{spot.label || 'Spotlight'}</p>
+          <blockquote><p>&ldquo;{spot.quote}&rdquo;</p></blockquote>
+          <p class="spotlight__who">{spot.attribution}</p>
+          <p><a class="btn btn--burgundy" href={storyUrl(spotStory.id)}>{spot.buttonText || 'Read the story'}</a></p>
         </div>
       </div>
-      <figure class="hero__cover">
-        <Image
-          src={cover}
-          alt="VINE Winter 26/27 cover: Craig Ragsdale painting of geese in flight against a gold sunburst"
-          widths={[320, 480, 640, 900]}
-          sizes="(min-width: 60rem) 420px, (min-width: 36rem) 60vw, 80vw"
-          loading="eager"
-          fetchpriority="high"
-        />
-      </figure>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="ads-title">
+    <div class="container">
+      {ads.length > 0 && (
+        <>
+          <h2 id="ads-title">Our advertisers</h2>
+          <ul class="ads" role="list">
+            {ads.map((a) => (
+              <li class="ads__item" style={`background:${a.data.background || '#fff'}`}>
+                {a.data.website
+                  ? <a href={a.data.website} rel="sponsored noopener" target="_blank" data-analytics="sponsor-click" data-sponsor={a.data.name}>
+                      <Img src={a.data.artwork} alt={`${a.data.artworkAlt || a.data.name} (opens in a new tab)`} sizes="200px" widths={[200, 400]} />
+                    </a>
+                  : <Img src={a.data.artwork} alt={a.data.artworkAlt || a.data.name} sizes="200px" widths={[200, 400]} />}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <div class="advertise-banner">
+        <div>
+          <h2 class="advertise-banner__title" id={ads.length ? undefined : 'ads-title'}>{home.advertiseBanner?.title || 'Advertise with us'}</h2>
+          {home.advertiseBanner?.text && <p>{home.advertiseBanner.text}</p>}
+        </div>
+        <a class="btn btn--white" href="/advertise">Advertise With Us</a>
+      </div>
     </div>
   </section>
+
+  <section class="section pickup" aria-labelledby="pickup-title">
+    <div class="container pickup__inner">
+      <div>
+        <h2 id="pickup-title">Find a copy near you</h2>
+        <p>{pickupCount > 0
+          ? `DINE and VINE are available at ${pickupCount} locations around the Upstate.`
+          : 'Search the list of shops, restaurants and businesses that carry the magazine.'}</p>
+      </div>
+      <a class="btn btn--burgundy" href="/pickup-locations">Find pickup locations</a>
+    </div>
+  </section>
+
+  <Newsletter />
 </BaseLayout>
 
 <style>
-  .hero {
-    background: var(--burgundy-dark);
-    color: var(--cream);
-    padding-block: var(--space-xl) var(--space-2xl);
-  }
-  .hero__inner {
-    display: grid;
-    gap: var(--space-xl);
-    align-items: center;
-  }
-  @media (min-width: 48rem) {
-    .hero__inner { grid-template-columns: 1.2fr 1fr; gap: var(--space-2xl); }
-  }
+  .hero { background: var(--burgundy-dark); color: var(--cream); padding-block: var(--space-xl) var(--space-2xl); }
+  .hero__inner { display: grid; gap: var(--space-xl); align-items: center; }
+  @media (min-width: 48rem) { .hero__inner { grid-template-columns: 1.2fr 1fr; gap: var(--space-2xl); } }
   .hero h1 { color: var(--cream); margin-block: var(--space-s) var(--space-m); }
   .hero__dek { font-size: var(--step-1); line-height: 1.45; max-width: 36ch; }
   .hero__credit { margin-top: var(--space-xs); color: var(--tan); font-size: var(--step--1); }
   .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-s); margin-top: var(--space-l); }
   .hero__cover { justify-self: center; width: min(100%, 420px); }
-  .hero__cover img { width: 100%; box-shadow: 0 24px 48px rgb(0 0 0 / 0.45); }
-  /* Phones: keep the headline above the fold by shrinking the cover */
-  @media (max-width: 47.99rem) {
-    .hero__cover { width: min(70%, 320px); }
-  }
+  .hero__cover :global(img) { width: 100%; box-shadow: 0 24px 48px rgb(0 0 0 / 0.45); }
+  @media (max-width: 47.99rem) { .hero__cover { width: min(70%, 320px); } }
+
+  .section__body { margin-top: var(--space-l); }
+  .section__more { margin-top: var(--space-l); }
+  .section__more a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; }
+  .narrow { max-width: calc(52rem + 2 * var(--gutter)); }
+
+  .guides { list-style: none; padding: 0; margin-top: var(--space-l); display: grid; gap: var(--space-m); grid-template-columns: 1fr; }
+  @media (min-width: 36rem) { .guides { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 60rem) { .guides { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .guide { background: var(--tan); padding: var(--space-m); position: relative; }
+  .guide h3 { margin-top: var(--space-2xs); }
+  .guide h3 a { color: var(--ink); text-decoration: none; }
+  .guide h3 a::after { content: ''; position: absolute; inset: 0; }
+  .guide h3 a:hover { text-decoration: underline; }
+  .guide p:not(.label) { margin-top: var(--space-2xs); color: var(--text-muted); }
+  .draft-flag { display: inline-block; font-size: var(--label); font-weight: 700; text-transform: uppercase; background: var(--gold); color: var(--green); padding: 0 var(--space-xs); }
+
+  .spotlight__inner { display: grid; gap: var(--space-xl); align-items: center; }
+  @media (min-width: 48rem) { .spotlight__inner { grid-template-columns: 1fr 1fr; } }
+  .spotlight__media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--tan); }
+  .spotlight__media :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .spotlight blockquote { margin: var(--space-s) 0 0; }
+  .spotlight blockquote p { font-family: var(--font-display); font-style: italic; font-size: var(--step-2); line-height: 1.35; color: var(--green); }
+  .spotlight__who { margin-block: var(--space-s) var(--space-m); font-size: var(--step-0); }
+
+  .ads { list-style: none; padding: 0; margin-block: var(--space-l); display: grid; gap: var(--space-s); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 48rem) { .ads { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .ads__item { height: 100px; display: flex; align-items: center; justify-content: center; padding: var(--space-s); }
+  .ads__item a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+  .ads__item :global(img) { max-height: 72px; width: auto; max-width: 100%; object-fit: contain; }
+  .advertise-banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-m); background: var(--burgundy); color: var(--white); padding: var(--space-l); }
+  .advertise-banner > div { flex: 1 1 18rem; }
+  .advertise-banner__title { color: var(--white); font-size: var(--step-2); }
+  .advertise-banner p { margin-top: var(--space-2xs); }
+  .advertise-banner :focus-visible { outline-color: var(--gold); }
+
+  .pickup__inner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-m); }
+  .pickup__inner > div { flex: 1 1 20rem; }
+  .pickup h2 { font-size: var(--step-2); }
+  .pickup p { margin-top: var(--space-2xs); }
 </style>

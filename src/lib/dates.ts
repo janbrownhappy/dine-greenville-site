@@ -11,5 +11,8 @@ export function formatDate(v: string, opts: Intl.DateTimeFormatOptions = { month
 
 /** Today's date in Greenville, as YYYY-MM-DD. */
 export function todayInGreenville(now = new Date()) {
+  // SITE_TODAY=YYYY-MM-DD lets tests build the site as if it were another day.
+  const override = typeof process !== 'undefined' ? process.env.SITE_TODAY : undefined;
+  if (override && /^\d{4}-\d{2}-\d{2}$/.test(override)) return override;
   return now.toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
 }

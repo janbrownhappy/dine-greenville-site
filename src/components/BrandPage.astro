@@ -1,0 +1,41 @@
+---
+// Shared listing for /stories, /dine and /vine.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StoryGrid from './StoryGrid.astro';
+import { getIssues, getStories } from '../lib/content';
+
+interface Props { brand?: 'DINE' | 'VINE'; title: string; seoTitle: string; description: string; intro: string; label?: string }
+const { brand, title, seoTitle, description, intro, label } = Astro.props;
+
+const stories = (await getStories()).filter((s) => !brand || s.data.brand === brand);
+const issues = await getIssues();
+// Group by issue, newest issue first; stories with no matching issue go last.
+const groups = [
+  ...issues.map((i) => ({ title: i.data.title, id: i.id, stories: stories.filter((s) => s.data.issue === i.data.issue) })),
+  { title: 'More stories', id: 'more', stories: stories.filter((s) => !issues.some((i) => i.data.issue === s.data.issue)) },
+].filter((g) => g.stories.length);
+---
+<BaseLayout title={seoTitle} description={description}>
+  <header class="page-head">
+    <div class="container">
+      {label && <p class="label">{label}</p>}
+      <h1>{title}</h1>
+      <p>{intro}</p>
+    </div>
+  </header>
+  {groups.length ? groups.map((g, n) => (
+    <section class="section" aria-labelledby={`g-${g.id}`}>
+      <div class="container">
+        <h2 id={`g-${g.id}`}>{g.title}</h2>
+        <div class="grid-wrap"><StoryGrid stories={g.stories} priorityCount={n === 0 ? 2 : 0} /></div>
+      </div>
+    </section>
+  )) : (
+    <section class="section"><div class="container"><p class="empty">New {brand ?? ''} stories are on the way. In the meantime, <a href="/stories">read all stories</a> or <a href="/magazine">browse the magazine</a>.</p></div></section>
+  )}
+  <slot />
+</BaseLayout>
+
+<style>
+  .grid-wrap { margin-top: var(--space-l); }
+</style>

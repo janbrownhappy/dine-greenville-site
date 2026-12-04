@@ -1,0 +1,114 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Img from '../components/Img.astro';
+import { getIssues, getStories, storyUrl } from '../lib/content';
+import { isPreview } from '../lib/env';
+
+const issues = await getIssues();
+const stories = await getStories();
+const byId = new Map(stories.map((s) => [s.id, s]));
+---
+<BaseLayout
+  title="The Magazine: Issues and Flipbooks"
+  description="Read DINE and VINE greenville issues online. Browse every issue, its stories and the full flipbook edition."
+>
+  <header class="page-head">
+    <div class="container">
+      <p class="label">The Magazine</p>
+      <h1>Every issue</h1>
+      <p>Read each issue as a flipbook, exactly as it was printed, or browse its stories.</p>
+    </div>
+  </header>
+
+  {issues.length === 0 && <section class="section"><div class="container"><p class="empty">Issues will appear here soon.</p></div></section>}
+
+  {issues.map((issue, n) => {
+    const d = issue.data;
+    const flipbook = d.flipbookUrl.startsWith('https://') ? d.flipbookUrl : undefined;
+    const list = [...d.stories, ...d.sponsored].map((id) => byId.get(id)).filter((s) => !!s);
+    return (
+      <section class="section issue" id={issue.id} aria-labelledby={`t-${issue.id}`}>
+        <div class="container issue__inner">
+          <figure class="issue__cover">
+            <Img src={d.cover} alt={d.coverAlt} priority={n === 0} sizes="(min-width: 48rem) 320px, 70vw" widths={[240, 320, 480, 640]} />
+            {d.coverPhotography && <figcaption class="credit">Cover: {d.coverPhotography}</figcaption>}
+          </figure>
+          <div class="issue__text">
+            <p class="label">{d.brand}{d.volume && !d.volume.startsWith('[') ? ` · Volume ${d.volume}` : ''}</p>
+            <h2 id={`t-${issue.id}`}>{d.title}</h2>
+            {d.presentedBy && <p class="issue__by">Presented by {d.presentedBy}</p>}
+            {d.dek && <p class="issue__dek">{d.dek}</p>}
+            <div class="issue__actions">
+              {flipbook && (
+                <>
+                  <a class="btn btn--burgundy" href={flipbook} target="_blank" rel="noopener" data-analytics="flipbook-open" data-issue={d.title}>
+                    Read the flipbook<span class="visually-hidden"> (opens in a new tab)</span>
+                  </a>
+                  <button type="button" class="btn btn--outline" data-embed={flipbook} data-analytics="flipbook-open" data-issue={d.title} aria-controls={`embed-${issue.id}`}>
+                    Read it here
+                  </button>
+                </>
+              )}
+              {!flipbook && isPreview && <p class="todo">Flipbook link: {d.flipbookUrl || 'not set'}</p>}
+            </div>
+            <div class="embed" id={`embed-${issue.id}`} hidden></div>
+            {list.length > 0 && (
+              <>
+                <h3 class="issue__in">In this issue</h3>
+                <ul class="issue__list" role="list">
+                  {list.map((s) => (
+                    <li>
+                      <span class="label">{s.data.sponsored ? 'Sponsored' : s.data.section}</span>
+                      <a href={storyUrl(s.id)}>{s.data.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+    );
+  })}
+</BaseLayout>
+
+<script>
+  // Flipbooks load only when a reader asks for them.
+  document.querySelectorAll<HTMLButtonElement>('[data-embed]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const box = document.getElementById(btn.getAttribute('aria-controls')!)!;
+      if (!box.firstChild) {
+        const frame = document.createElement('iframe');
+        frame.src = btn.dataset.embed!;
+        frame.title = `${btn.dataset.issue} flipbook`;
+        frame.loading = 'lazy';
+        frame.allow = 'fullscreen';
+        box.append(frame);
+      }
+      box.hidden = !box.hidden;
+      btn.textContent = box.hidden ? 'Read it here' : 'Hide the flipbook';
+      if (!box.hidden) box.scrollIntoView({ block: 'nearest' });
+    });
+  });
+</script>
+
+<style>
+  .issue__inner { display: grid; gap: var(--space-xl); align-items: start; }
+  @media (min-width: 48rem) { .issue__inner { grid-template-columns: minmax(0, 320px) minmax(0, 1fr); } }
+  .issue__cover { width: min(100%, 320px); justify-self: center; }
+  .issue__cover :global(img) { width: 100%; box-shadow: 0 16px 32px rgb(0 0 0 / 0.25); }
+  .credit { margin-top: var(--space-xs); font-size: var(--step--1); color: var(--text-muted); text-align: center; }
+  .issue__text h2 { margin-top: var(--space-2xs); }
+  .issue__by { margin-top: var(--space-2xs); color: var(--text-muted); }
+  .issue__dek { margin-top: var(--space-s); font-size: var(--step-1); max-width: 46ch; }
+  .issue__actions { display: flex; flex-wrap: wrap; gap: var(--space-s); margin-top: var(--space-l); }
+  .btn--outline { background: transparent; color: var(--burgundy); cursor: pointer; }
+  .btn--outline:hover { background: var(--burgundy); color: var(--white); }
+  .todo { border: 2px dashed var(--burgundy); color: var(--burgundy); padding: var(--space-xs) var(--space-s); font-weight: 600; }
+  .embed { margin-top: var(--space-l); aspect-ratio: 4 / 3; max-height: 85vh; width: 100%; }
+  .embed :global(iframe) { width: 100%; height: 100%; border: 0; }
+  .issue__in { margin-top: var(--space-xl); font-size: var(--step-1); }
+  .issue__list { list-style: none; padding: 0; margin-top: var(--space-s); }
+  .issue__list li { display: flex; flex-direction: column; padding-block: var(--space-xs); border-top: 1px solid var(--rule); }
+  .issue__list a { display: inline-flex; align-items: center; min-height: var(--tap); font-family: var(--font-display); font-size: var(--step-1); color: var(--ink); }
+</style>

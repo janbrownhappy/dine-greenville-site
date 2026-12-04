@@ -1,0 +1,29 @@
+# Rebuilds the live and preview sites every morning so past events drop off "Upcoming".
+# Setup: in Cloudflare Pages, create a deploy hook for each site (Settings > Builds > Deploy hooks)
+# and save the URLs as repository secrets CF_DEPLOY_HOOK_PRODUCTION and CF_DEPLOY_HOOK_PREVIEW.
+name: Daily rebuild
+
+on:
+  schedule:
+    - cron: '7 9 * * *'   # 09:07 UTC = 4:07 or 5:07 a.m. in Greenville
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages builds
+        env:
+          PROD: ${{ secrets.CF_DEPLOY_HOOK_PRODUCTION }}
+          PREVIEW: ${{ secrets.CF_DEPLOY_HOOK_PREVIEW }}
+        run: |
+          if [ -z "$PROD" ] && [ -z "$PREVIEW" ]; then
+            echo "::warning::No deploy hooks set. Add CF_DEPLOY_HOOK_PRODUCTION and CF_DEPLOY_HOOK_PREVIEW secrets."
+            exit 0
+          fi
+          for hook in "$PROD" "$PREVIEW"; do
+            [ -n "$hook" ] && curl -fsS -X POST "$hook" > /dev/null && echo "Triggered a build."
+          done

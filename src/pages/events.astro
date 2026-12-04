@@ -1,0 +1,64 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EventList from '../components/EventList.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { getEvents } from '../lib/events';
+import { todayInGreenville } from '../lib/dates';
+
+const { upcoming, past } = await getEvents();
+const builtOn = todayInGreenville();
+---
+<BaseLayout
+  title="Events in Greenville and the Upstate"
+  description="Upcoming concerts, festivals, games and gatherings in Greenville, SC and the Upstate, picked by the editors of DINE and VINE."
+>
+  <header class="page-head">
+    <div class="container narrow">
+      <p class="label">Events</p>
+      <h1>Coming up in the Upstate</h1>
+      <p>Concerts, festivals and gatherings our editors are watching, soonest first.</p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="upcoming-title">
+    <div class="container narrow">
+      <h2 id="upcoming-title">Upcoming events</h2>
+      {upcoming.length
+        ? <div class="list" data-upcoming><EventList events={upcoming} /></div>
+        : <p class="empty">No upcoming events are listed right now. Check back soon.</p>}
+      <p class="empty js-all-past" hidden>No upcoming events are listed right now. Check back soon.</p>
+    </div>
+  </section>
+
+  {past.length > 0 && (
+    <section class="section" aria-labelledby="past-title">
+      <div class="container narrow">
+        <h2 id="past-title">Past events</h2>
+        <div class="list"><EventList events={past} past /></div>
+      </div>
+    </section>
+  )}
+
+  <Newsletter />
+</BaseLayout>
+
+<script define:vars={{ builtOn }}>
+  // The site rebuilds every morning. If a visitor arrives before that, hide events that
+  // ended since the last build so nothing past shows as upcoming.
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+  if (today > builtOn) {
+    const list = document.querySelector('[data-upcoming]');
+    const items = list ? [...list.querySelectorAll('[data-last-day]')] : [];
+    items.forEach((li) => { if (li.dataset.lastDay < today) li.classList.add('is-over'); });
+    if (items.length && items.every((li) => li.classList.contains('is-over'))) {
+      list.hidden = true;
+      document.querySelector('.js-all-past').hidden = false;
+    }
+  }
+</script>
+
+<style>
+  .narrow { max-width: calc(52rem + 2 * var(--gutter)); }
+  .list { margin-top: var(--space-l); }
+  .section > .container > .empty { margin-top: var(--space-l); }
+</style>
