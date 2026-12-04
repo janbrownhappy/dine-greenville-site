@@ -13,7 +13,10 @@ const page = await getEntry('pages', 'advertise');
 if (!page || !isVisible(page)) return new Response(null, { status: 404 });
 const f = formSettings('ADVERTISE');
 const action = f.action;
-const interests = ['Print ad', 'Website placement', 'Sponsored story', 'Guide sponsorship', 'Presenting an issue', 'Not sure yet'];
+// Options match the "Interested In" and "Budget Range" dropdowns on the Jotform inquiry form.
+// Change them in both places together.
+const interests = ['Social Media Ads', 'Print Ads', 'Event Sponsorship', 'Other'];
+const budgets = ['Under $500', '$500–$1,000', '$1,000–$5,000', '$5,000+'];
 ---
 <ContentPage page={page}>
   <section class="inquiry" aria-labelledby="inquiry-title">
@@ -24,13 +27,19 @@ const interests = ['Print ad', 'Website placement', 'Sponsored story', 'Guide sp
         data-success="Thank you. We received your inquiry and will be in touch soon."
         data-error={`Sorry, that did not go through. Please try again, or email ${site.email}.`}>
         {!f.jotformId && <input type="hidden" name="_subject" value="Advertising inquiry from the website" />}
-        <ProviderFields jotformId={f.jotformId} />
-        <div class="field">
-          <label for="ad-name">Your name <span class="req" aria-hidden="true">*</span></label>
-          <input id="ad-name" name={f.name('name')} type="text" autocomplete="name" required />
+        <ProviderFields jotformId={f.jotformId} hidden={f.hidden} />
+        <div class="field-row">
+          <div class="field">
+            <label for="ad-first">First name <span class="req" aria-hidden="true">*</span></label>
+            <input id="ad-first" name={f.name('first_name')} type="text" autocomplete="given-name" required />
+          </div>
+          <div class="field">
+            <label for="ad-last">Last name <span class="req" aria-hidden="true">*</span></label>
+            <input id="ad-last" name={f.name('last_name')} type="text" autocomplete="family-name" required />
+          </div>
         </div>
         <div class="field">
-          <label for="ad-business">Business name <span class="req" aria-hidden="true">*</span></label>
+          <label for="ad-business">Company or business <span class="req" aria-hidden="true">*</span></label>
           <input id="ad-business" name={f.name('business')} type="text" autocomplete="organization" required />
         </div>
         <div class="field">
@@ -38,24 +47,26 @@ const interests = ['Print ad', 'Website placement', 'Sponsored story', 'Guide sp
           <input id="ad-email" name={f.name('email')} type="email" autocomplete="email" required />
         </div>
         <div class="field">
-          <label for="ad-phone">Phone</label>
-          <input id="ad-phone" name={f.name('phone')} type="tel" autocomplete="tel" />
+          <label for="ad-phone">Phone <span class="req" aria-hidden="true">*</span></label>
+          <input id="ad-phone" name={f.name('phone')} type="tel" autocomplete="tel" required />
         </div>
         <div class="field">
-          <label for="ad-website">Business website</label>
-          <input id="ad-website" name={f.name('business_website')} type="url" inputmode="url" placeholder="https://" />
+          <label for="ad-interest">Interested in <span class="req" aria-hidden="true">*</span></label>
+          <select id="ad-interest" name={f.name('interest')} required>
+            <option value="">Choose one</option>
+            {interests.map((i) => <option value={i}>{i}</option>)}
+          </select>
         </div>
-        <fieldset>
-          <legend>What are you interested in?</legend>
-          <div class="checks">
-            {interests.map((i, n) => (
-              <label for={`ad-int-${n}`}><input id={`ad-int-${n}`} type="checkbox" name={f.name('interest')} value={i} /> {i}</label>
-            ))}
-          </div>
-        </fieldset>
         <div class="field">
-          <label for="ad-message">Tell us about your business and goals</label>
-          <textarea id="ad-message" name={f.name('message')} rows="5"></textarea>
+          <label for="ad-budget">Budget range <span class="req" aria-hidden="true">*</span></label>
+          <select id="ad-budget" name={f.name('budget')} required>
+            <option value="">Choose one</option>
+            {budgets.map((b) => <option value={b}>{b}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="ad-message">Tell us about your business and goals <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="ad-message" name={f.name('message')} rows="5" required></textarea>
         </div>
         <Honeypot id="ad-hp" />
         {f.turnstile && <Turnstile />}
@@ -73,6 +84,9 @@ const interests = ['Print ad', 'Website placement', 'Sponsored story', 'Guide sp
   .inquiry { margin-top: var(--space-xl); padding: var(--space-l); background: var(--tan); position: relative; }
   .inquiry h2 { font-size: var(--step-2); }
   .inquiry__lead { margin-block: var(--space-xs) var(--space-m); color: var(--text-muted); }
+  .field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--space-m); }
+  .field-row > .field { margin-top: 0; }
+  .field-row + .field { margin-top: var(--space-m); }
   .inquiry__actions { margin-top: var(--space-l); }
   .inquiry button { cursor: pointer; }
   .inquiry button:disabled { opacity: 0.6; cursor: wait; }

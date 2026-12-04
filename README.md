@@ -39,8 +39,8 @@ See `.env.example`. All are public build settings (no secrets) and are set in Cl
 | Variable | What it does |
 | --- | --- |
 | `PUBLIC_SITE_ENV` | `preview` shows drafts, flags placeholders and adds noindex. Empty for production. |
-| `PUBLIC_NEWSLETTER_ACTION`, `PUBLIC_NEWSLETTER_FIELDS` | Jotform submit URL and field-name map for the newsletter form. Empty = placeholder (preview only). |
-| `PUBLIC_ADVERTISE_ACTION`, `PUBLIC_ADVERTISE_FIELDS` | Same for the advertising inquiry form. |
+| `PUBLIC_NEWSLETTER_ACTION`, `PUBLIC_NEWSLETTER_FIELDS`, `PUBLIC_NEWSLETTER_HIDDEN` | Jotform submit URL, field-name map and extra hidden fields for the newsletter form. Set in `.env.production`. |
+| `PUBLIC_ADVERTISE_ACTION`, `PUBLIC_ADVERTISE_FIELDS`, `PUBLIC_ADVERTISE_HIDDEN` | Same for the advertising inquiry form. |
 | `PUBLIC_TURNSTILE_SITE_KEY` | Optional Cloudflare Turnstile spam check on both forms. |
 | `PUBLIC_ANALYTICS_PROVIDER`, `_SRC`, `_SITE_ID` | `rybbit` plus the Rybbit site ID. Never loads on preview. |
 | `PUBLIC_GSC_VERIFICATION` | Google Search Console verification meta tag. |

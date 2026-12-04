@@ -6,7 +6,10 @@ Status as of 2026-12-04.
 
 ## Decisions needed from you
 
-- [ ] **Jotform:** create the newsletter and advertising inquiry forms (or let me create them with the Jotform connector), then set the env variables in `docs/DEPLOY.md`. Set each form's thank-you action to redirect back to the site for visitors without JavaScript.
+- [x] **Jotform:** the site posts to your existing newsletter and Advertising Inquiry forms (`.env.production`).
+- [ ] **Jotform thank-you page:** in each form's Settings → Thank You Page, redirect to the site (for visitors without JavaScript).
+- [ ] **Advertise form:** the "Budget Range" choices from your Jotform form now show on /advertise. OK to show them publicly?
+- [ ] **Test entry:** after the preview is live, submit each form once and check the entry in Jotform.
 - [ ] **Rybbit:** site ID for `PUBLIC_ANALYTICS_SITE_ID`.
 - [ ] **Google Search Console:** verification code for `PUBLIC_GSC_VERIFICATION`.
 - [ ] **Pickup locations:** the list (business, address, town, ZIP), and approval of the "250+" claim (`content/settings/home.json`, `content/pages/advertise.md`).

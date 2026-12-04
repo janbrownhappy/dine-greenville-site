@@ -15,14 +15,18 @@ const action = f.action;
     <p>Local dining, arts and events in your inbox.</p>
     {action ? (
       <form method="post" action={action} class="newsletter__form" data-form="newsletter" data-mode={f.mode}
-        data-success="Thanks for signing up. Check your inbox to confirm.">
+        data-success="Thanks for signing up.">
         <label for="newsletter-email">Email address</label>
         <div class="newsletter__row">
           <input id="newsletter-email" name={f.name('email')} type="email" autocomplete="email" required />
           <button type="submit">Subscribe</button>
         </div>
+        <label class="newsletter__consent" for="newsletter-consent">
+          <input id="newsletter-consent" type="checkbox" name={f.name('consent')} value="I agree to receive the DINE-greenville email newsletter" required />
+          I agree to receive the DINE-greenville email newsletter and understand I can unsubscribe at any time.
+        </label>
         <Honeypot id="newsletter-hp" />
-        <ProviderFields jotformId={f.jotformId} />
+        <ProviderFields jotformId={f.jotformId} hidden={f.hidden} />
         {f.turnstile && <Turnstile />}
         <FormStatus />
         <p class="newsletter__fine">We send it about once a week. Unsubscribe any time. <a href="/privacy">Privacy</a></p>
@@ -44,6 +48,8 @@ const action = f.action;
   .newsletter input { flex: 1 1 14rem; min-width: 0; min-height: 48px; padding: 0 var(--space-s); border: 0; color: var(--ink); background: var(--white); }
   .newsletter button { min-height: 48px; padding: 0 var(--space-l); border: 0; background: var(--gold); color: var(--green); font-weight: 700; cursor: pointer; }
   .newsletter button:disabled { opacity: 0.6; cursor: wait; }
+  .newsletter label.newsletter__consent { display: flex; align-items: flex-start; gap: var(--space-xs); margin-top: var(--space-s); font-size: var(--step--1); cursor: pointer; }
+  .newsletter__consent input { flex: none; width: 22px; height: 22px; min-height: 0; margin-top: 0.1em; accent-color: var(--gold); }
   .newsletter__fine { font-size: var(--step--1); color: var(--tan); }
   .newsletter__fine a { color: var(--cream); }
   .newsletter__todo { border: 2px dashed var(--gold); padding: var(--space-s); }

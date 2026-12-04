@@ -1,7 +1,8 @@
 ---
 // Hidden fields some providers need. Jotform: formID plus its simple spam-check field.
-interface Props { jotformId?: string }
-const { jotformId } = Astro.props;
+// `hidden` adds any extra fields set in PUBLIC_<FORM>_HIDDEN.
+interface Props { jotformId?: string; hidden?: Record<string, string> }
+const { jotformId, hidden = {} } = Astro.props;
 ---
 {jotformId && (
   <>
@@ -9,3 +10,4 @@ const { jotformId } = Astro.props;
     <input type="hidden" name="simple_spc" value={`${jotformId}-${jotformId}`} />
   </>
 )}
+{Object.entries(hidden).map(([name, value]) => <input type="hidden" name={name} value={value} />)}
