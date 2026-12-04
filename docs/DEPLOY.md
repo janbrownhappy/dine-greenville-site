@@ -45,12 +45,10 @@ Do not start this until the launch checklist is done. It is the step that replac
    | Name | Value |
    | --- | --- |
    | `NODE_VERSION` | `22.23.5` |
-   | `PUBLIC_ANALYTICS_PROVIDER` | `rybbit` |
-   | `PUBLIC_ANALYTICS_SITE_ID` | your Rybbit site ID |
    | `PUBLIC_GSC_VERIFICATION` | the Google Search Console code |
 
    The Jotform form settings are already in `.env.production` in the repository, so they need no
-   variables here. Both the preview and the live site send entries to the same two Jotform forms.
+   variables here. The same goes for the Rybbit analytics settings. Both the preview and the live site send entries to the same two Jotform forms.
 3. Add a deploy hook and save it as GitHub secret `CF_DEPLOY_HOOK_PRODUCTION`.
 4. Change the preview project's production branch to `main`.
 5. **Custom domains** → add `www.dine-greenville.info`. This changes DNS and takes the Lovable site

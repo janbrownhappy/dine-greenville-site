@@ -10,7 +10,7 @@ Status as of 2026-12-04.
 - [x] **Jotform thank-you page:** in each form's Settings → Thank You Page, redirect to the site (for visitors without JavaScript).
 - [x] **Advertise form:** the website does not ask for a budget. The Jotform "Budget Range" question is optional (changed 2026-12-04) and must stay that way.
 - [ ] **Test entry:** after the preview is live, submit each form once and check the entry in Jotform.
-- [ ] **Rybbit:** site ID for `PUBLIC_ANALYTICS_SITE_ID`.
+- [x] **Rybbit:** site ID 18926 set in `.env.production`. After launch, check that visits appear in Rybbit.
 - [ ] **Google Search Console:** verification code for `PUBLIC_GSC_VERIFICATION`.
 - [ ] **Pickup locations:** the list (business, address, town, ZIP), and approval of the "250+" claim (`content/settings/home.json`, `content/pages/advertise.md`).
 - [ ] **Flipbook (Publuu) links:** Winter 26/27 and Fall 2026, plus the Winter volume number (`content/issues/`).
