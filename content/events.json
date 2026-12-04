@@ -1,0 +1,42 @@
+[
+  {
+    "date": "2026-12-04",
+    "name": "The Park After Dark",
+    "venue": "[PLACEHOLDER]",
+    "time": "9-11 PM",
+    "verified": false,
+    "source": "earlier web research"
+  },
+  {
+    "date": "2026-12-05",
+    "name": "Distillery Tour at Six & Twenty",
+    "venue": "Six & Twenty Distillery",
+    "time": "12, 2 and 4 PM",
+    "verified": false,
+    "source": "earlier web research"
+  },
+  {
+    "date": "2026-12-09",
+    "name": "Music Mashup at New Realm",
+    "venue": "New Realm",
+    "time": "7-11 PM",
+    "verified": false,
+    "source": "earlier web research"
+  },
+  {
+    "date": "2026-12-11",
+    "name": "Trans-Siberian Orchestra: The Ghosts of Christmas Eve",
+    "venue": "Bon Secours Wellness Arena",
+    "time": "3 PM and 7:30 PM",
+    "verified": true,
+    "source": "VINE Winter 26/27 p31"
+  },
+  {
+    "date": "2026-12-12",
+    "name": "SnowBRAWL Derby Mixer",
+    "venue": "The Pavilion, 400 Scottswood Rd, Taylors",
+    "time": "[PLACEHOLDER]",
+    "verified": true,
+    "source": "VINE Winter 26/27 p6"
+  }
+]
