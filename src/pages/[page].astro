@@ -1,0 +1,15 @@
+---
+// /about, /faq, /privacy, /terms. Contact and Advertise have their own routes (they add forms).
+import { getCollection } from 'astro:content';
+import ContentPage from '../components/ContentPage.astro';
+import { isVisible } from '../lib/content';
+
+export async function getStaticPaths() {
+  const own = new Set(['contact', 'advertise']);
+  return (await getCollection('pages'))
+    .filter((p) => !own.has(p.id) && isVisible(p))
+    .map((page) => ({ params: { page: page.id }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+<ContentPage page={page} />

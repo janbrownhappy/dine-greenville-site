@@ -1,0 +1,8 @@
+<p class="form-status" data-status role="status" aria-live="polite"></p>
+<style>
+  .form-status:empty { display: none; }
+  .form-status { margin-top: var(--space-s); padding: var(--space-xs) var(--space-s); font-weight: 600; }
+  .form-status[data-kind='ok'] { background: #e3efe6; color: var(--green); border-left: 4px solid var(--green); }
+  .form-status[data-kind='error'] { background: #f6e3e6; color: var(--burgundy-dark); border-left: 4px solid var(--burgundy); }
+  .form-status[data-kind='busy'] { background: var(--tan); color: var(--ink); }
+</style>

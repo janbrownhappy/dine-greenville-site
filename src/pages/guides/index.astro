@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { isVisible } from '../../lib/content';
+
+const guides = (await getCollection('guides')).filter(isVisible).sort((a, b) => a.data.title.localeCompare(b.data.title));
+---
+<BaseLayout title="Guides" description="Local guides to eating, drinking and shopping in Greenville, SC from DINE and VINE greenville.">
+  <div class="container">
+    <header class="page-head">
+      <p class="label">Guides</p>
+      <h1>Where to go in Greenville</h1>
+      <p>Our picks for brunch, happy hour, downtown dining and more.</p>
+    </header>
+    {guides.length === 0
+      ? <p class="empty gap">New guides are on the way. Read our latest <a href="/stories">stories</a> in the meantime.</p>
+      : (
+        <ul class="guides gap" role="list">
+          {guides.map((g) => (
+            <li class="guide">
+              <p class="label">{g.data.brand} guide{g.data.status === 'draft' && <span class="draft-flag">Draft</span>}</p>
+              <h2><a href={`/guides/${g.id}`}>{g.data.title}</a></h2>
+              {g.data.dek && <p>{g.data.dek}</p>}
+            </li>
+          ))}
+        </ul>
+      )}
+  </div>
+</BaseLayout>
+
+<style>
+  .gap { margin-block: var(--space-xl) var(--space-2xl); }
+  .guides { list-style: none; padding: 0; display: grid; gap: var(--space-m); grid-template-columns: 1fr; }
+  @media (min-width: 36rem) { .guides { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .guide { background: var(--tan); padding: var(--space-l); position: relative; }
+  .guide h2 { font-size: var(--step-2); margin-top: var(--space-2xs); }
+  .guide h2 a { color: var(--ink); text-decoration: none; }
+  .guide h2 a::after { content: ''; position: absolute; inset: 0; }
+  .guide h2 a:hover { text-decoration: underline; }
+  .guide p:not(.label) { margin-top: var(--space-2xs); color: var(--text-muted); }
+  .draft-flag { margin-left: var(--space-xs); background: var(--gold); color: var(--green); padding: 0 var(--space-xs); }
+</style>

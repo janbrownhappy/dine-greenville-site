@@ -2,6 +2,15 @@
 title: "About VINE"
 seoTitle: "About DINE | VINE greenville"
 metaDescription: "VINE by DINE-Greenville shares the stories of Greenville artists, musicians and entrepreneurs. Meet the team behind the magazine."
+label: "About"
+intro: "VINE by DINE-Greenville shares the stories of the people behind Greenville's arts scene."
+images:
+  - image: "images/site/header-reedy.jpg"
+    alt: "Falls Park on the Reedy River in autumn, with people crossing the Liberty Bridge above the waterfall"
+    credit: "Dwayne Fricks"
+  - image: "images/site/community-collage.jpg"
+    alt: "Collage of DINE-greenville events: the team with chefs, readers and local business owners holding copies of the magazine"
+    credit: "[PHOTO CREDIT]"
 status: "draft"
 ---
 
@@ -26,11 +35,3 @@ We believe in connection. We believe in community. We believe in stories. We bel
 [CONFIRM the team list is current]
 
 [CONFIRM veteran-owned badge shown on the masthead can be used on the site]
-
-## Contact
-
-2607 Woodruff Road, Suite E511, Simpsonville, SC 29681 [CONFIRM for web]
-
-Phone: [CONFIRM 864.693.3463 or 864-567-9248]
-
-Images: images/site/header-reedy.jpg (Dwayne Fricks), images/site/community-collage.jpg [PHOTO CREDIT]

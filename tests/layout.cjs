@@ -3,8 +3,10 @@
 // Usage: BASE_URL=http://localhost:4321 PAGES=/,/404 node tests/layout.cjs
 const { chromium } = require('playwright');
 const fs = require('fs');
+const serveDist = require('./serve-dist.cjs');
 
 const BASE = process.env.BASE_URL || 'http://localhost:4321';
+const LOCAL = BASE === 'http://site.test';   // serve dist/ directly, no server needed
 const PAGES = (process.env.PAGES || '/').split(',');
 const SHOTS = process.env.SHOTS !== '0';
 const VIEWPORTS = [
@@ -26,6 +28,7 @@ const VIEWPORTS = [
 
   for (const vp of VIEWPORTS) {
     const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height } });
+    if (LOCAL) await serveDist(page);
     for (const path of PAGES) {
       await page.goto(BASE + path, { waitUntil: 'networkidle' });
       const overflow = await page.evaluate(() => {
@@ -80,6 +83,7 @@ const VIEWPORTS = [
 
   // Without JavaScript, all nav links must still be reachable.
   const ctx = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 360, height: 780 } });
+  if (LOCAL) await serveDist(ctx);
   const nojs = await ctx.newPage();
   await nojs.goto(BASE + '/');
   if (!(await nojs.locator('#site-nav a').first().isVisible())) failures.push('no-JS: nav links are hidden');

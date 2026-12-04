@@ -1,0 +1,43 @@
+---
+import { getEntry } from 'astro:content';
+import ContentPage from '../components/ContentPage.astro';
+import { isVisible } from '../lib/content';
+import { site, telHref } from '../site';
+
+const page = await getEntry('pages', 'contact');
+if (!page || !isVisible(page)) return new Response(null, { status: 404 });
+const a = site.address;
+const hasAddress = a && a.street && a.locality;
+---
+<ContentPage page={page}>
+  <dl class="contact">
+    <div>
+      <dt>Email</dt>
+      <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+    </div>
+    {site.phone && (
+      <div>
+        <dt>Phone</dt>
+        <dd><a href={telHref(site.phone)}>{site.phone}</a></dd>
+      </div>
+    )}
+    {hasAddress && (
+      <div>
+        <dt>Mail</dt>
+        <dd>{a.street}<br />{a.locality}, {a.region} {a.postalCode}</dd>
+      </div>
+    )}
+    <div>
+      <dt>Advertising</dt>
+      <dd><a href="/advertise">Send an advertising inquiry</a></dd>
+    </div>
+  </dl>
+</ContentPage>
+
+<style>
+  .contact { margin-top: var(--space-xl); display: grid; gap: var(--space-m); padding: var(--space-l); background: var(--tan); }
+  @media (min-width: 36rem) { .contact { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .contact dt { font-size: var(--label); letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; color: var(--burgundy); }
+  .contact dd { margin: var(--space-2xs) 0 0; font-size: var(--step-1); }
+  .contact a { display: inline-flex; align-items: center; min-height: var(--tap); }
+</style>

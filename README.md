@@ -31,3 +31,25 @@ Checks every required width (360 to 1920, plus phone landscape) for horizontal o
 - `scripts/check-content.mjs` blocks the production build on missing required fields, missing images, broken references, open review notes, or placeholders (`[PLACEHOLDER]`, `[PHOTO CREDIT]`, `[PUBLISH DATE]`, `[CONFIRM`, `[SPONSOR]`) in anything published.
 - A story's web address is its file name: `content/posts/<name>.md` → `/stories/<name>`.
 - Editor setup: `docs/SETUP-EDITOR.md`. Editor how-to: `EDITOR_GUIDE.md`.
+
+## Environment variables
+
+See `.env.example`. All are public build settings (no secrets) and are set in Cloudflare Pages per environment.
+
+| Variable | What it does |
+| --- | --- |
+| `PUBLIC_SITE_ENV` | `preview` shows drafts, flags placeholders and adds noindex. Empty for production. |
+| `PUBLIC_NEWSLETTER_ACTION` | POST URL for the newsletter form. Empty = placeholder (preview only). |
+| `PUBLIC_ADVERTISE_ACTION` | POST URL for the advertising inquiry form. |
+| `PUBLIC_TURNSTILE_SITE_KEY` | Optional Cloudflare Turnstile spam check on both forms. |
+| `PUBLIC_ANALYTICS_PROVIDER`, `_SRC`, `_SITE_ID` | Plausible, Umami or Rybbit. Never loads on preview. |
+| `PUBLIC_GSC_VERIFICATION` | Google Search Console verification meta tag. |
+
+Forms work without JavaScript (normal POST). With JavaScript they submit in place and show a success or error message. Spam protection: hidden honeypot field, a 3-second minimum fill time, and optional Turnstile.
+
+Analytics events: `Newsletter signup`, `Advertiser inquiry`, `Flipbook open`, `Sponsor click`.
+
+## Tests
+
+- `BASE_URL=http://site.test PAGES=/,/about node tests/layout.cjs` checks the built `dist/` at 9 widths with no server needed.
+- `node tests/events-clock.cjs` checks that past events drop off the events page.

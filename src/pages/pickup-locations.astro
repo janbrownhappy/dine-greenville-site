@@ -1,0 +1,101 @@
+---
+// Searchable list of places that carry the magazine. Data: content/pickup-locations.json
+// (edited in Pages CMS under Listings > Pickup locations). Works without JavaScript:
+// the full list always renders; the search box only filters it.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import raw from '../../content/pickup-locations.json';
+
+type Loc = { name: string; address: string; city: string; zip?: string; note?: string };
+const locs = (raw as Loc[])
+  .filter((l) => l && l.name)
+  .sort((a, b) => a.city.localeCompare(b.city) || a.name.localeCompare(b.name));
+const towns = [...new Set(locs.map((l) => l.city))];
+const maps = (l: Loc) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${l.name}, ${l.address}, ${l.city}, SC ${l.zip ?? ''}`.trim())}`;
+---
+<BaseLayout
+  title="Pickup locations"
+  description="Find a free printed copy of DINE and VINE greenville at shops, restaurants and businesses around Greenville and the Upstate.">
+  <div class="container">
+    <header class="page-head">
+      <p class="label">Pickup locations</p>
+      <h1>Find a copy near you</h1>
+      <p>DINE and VINE are free. Pick one up at these businesses around the Upstate.</p>
+    </header>
+
+    {locs.length === 0 ? (
+      <p class="empty section-gap">The list of pickup locations is coming soon. In the meantime, <a href="/contact">contact us</a> to find a copy.</p>
+    ) : (
+      <div class="section-gap">
+        <form class="search" role="search" data-search hidden onsubmit="return false">
+          <label for="loc-q">Search by business, street or town</label>
+          <input id="loc-q" type="search" autocomplete="off" />
+          <p class="search__count" aria-live="polite" data-count>{locs.length} locations</p>
+        </form>
+
+        {towns.map((town) => (
+          <section class="town" data-town aria-labelledby={`town-${town}`}>
+            <h2 id={`town-${town}`}>{town}</h2>
+            <ul class="locs" role="list">
+              {locs.filter((l) => l.city === town).map((l) => (
+                <li class="loc" data-text={`${l.name} ${l.address} ${l.city} ${l.zip ?? ''}`.toLowerCase()}>
+                  <h3>{l.name}</h3>
+                  <p>{l.address}, {l.city}{l.zip && ` ${l.zip}`}</p>
+                  {l.note && <p class="loc__note">{l.note}</p>}
+                  <a href={maps(l)} target="_blank" rel="noopener">Directions<span class="visually-hidden"> to {l.name} (Google Maps, opens in a new tab)</span></a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <p class="empty" data-none hidden>No locations match that search. Try a town name, such as Greenville or Simpsonville.</p>
+      </div>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .section-gap { margin-block: var(--space-xl) var(--space-2xl); }
+  .search { display: grid; gap: var(--space-2xs); max-width: 32rem; margin-bottom: var(--space-l); }
+  .search label { font-weight: 700; }
+  .search input { min-height: 48px; padding: 0 var(--space-s); border: 1px solid var(--muted); border-radius: var(--radius); background: var(--white); }
+  .search__count { font-size: var(--step--1); color: var(--text-muted); }
+  .town + .town { margin-top: var(--space-xl); }
+  .town h2 { font-size: var(--step-2); padding-bottom: var(--space-xs); border-bottom: 1px solid var(--rule); }
+  .locs { list-style: none; padding: 0; margin-top: var(--space-m); display: grid; gap: var(--space-m); grid-template-columns: 1fr; }
+  @media (min-width: 40rem) { .locs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) { .locs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .loc { padding: var(--space-m); background: var(--white); border: 1px solid var(--rule); }
+  .loc h3 { font-size: var(--step-1); }
+  .loc p { margin-top: var(--space-2xs); }
+  .loc__note { font-size: var(--step--1); color: var(--text-muted); }
+  .loc a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; }
+  [hidden] { display: none !important; }
+</style>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-search]');
+  if (form) {
+    form.hidden = false;
+    const input = form.querySelector('input')!;
+    const count = form.querySelector<HTMLElement>('[data-count]')!;
+    const none = document.querySelector<HTMLElement>('[data-none]')!;
+    const towns = [...document.querySelectorAll<HTMLElement>('[data-town]')];
+    input.addEventListener('input', () => {
+      const words = input.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const town of towns) {
+        let inTown = 0;
+        for (const li of town.querySelectorAll<HTMLElement>('li[data-text]')) {
+          const hit = words.every((w) => li.dataset.text!.includes(w));
+          li.hidden = !hit;
+          if (hit) inTown++;
+        }
+        town.hidden = inTown === 0;
+        shown += inTown;
+      }
+      count.textContent = `${shown} location${shown === 1 ? '' : 's'}`;
+      none.hidden = shown > 0;
+    });
+  }
+</script>

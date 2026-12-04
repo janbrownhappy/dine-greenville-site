@@ -1,6 +1,9 @@
 ---
-// Newsletter signup. The provider is set by environment variables (Phase 4).
-// Until one is chosen, the preview shows a placeholder and production refuses to build.
+// Newsletter signup. The provider is set by PUBLIC_NEWSLETTER_ACTION (the form's POST URL).
+// Until one is chosen, the preview shows a placeholder and the production build stops.
+import Honeypot from './Honeypot.astro';
+import FormStatus from './FormStatus.astro';
+import Turnstile from './Turnstile.astro';
 const action = import.meta.env.PUBLIC_NEWSLETTER_ACTION as string | undefined;
 ---
 <section class="newsletter on-dark" aria-labelledby="newsletter-title">
@@ -8,12 +11,17 @@ const action = import.meta.env.PUBLIC_NEWSLETTER_ACTION as string | undefined;
     <h2 id="newsletter-title">Get the week's best of Greenville</h2>
     <p>Local dining, arts and events in your inbox.</p>
     {action ? (
-      <form method="post" action={action} class="newsletter__form" data-analytics="newsletter">
+      <form method="post" action={action} class="newsletter__form" data-form="newsletter"
+        data-success="Thanks for signing up. Check your inbox to confirm.">
         <label for="newsletter-email">Email address</label>
         <div class="newsletter__row">
           <input id="newsletter-email" name="email" type="email" autocomplete="email" required />
           <button type="submit">Subscribe</button>
         </div>
+        <Honeypot id="newsletter-hp" />
+        <Turnstile />
+        <FormStatus />
+        <p class="newsletter__fine">We send it about once a week. Unsubscribe any time. <a href="/privacy">Privacy</a></p>
       </form>
     ) : (
       <p class="newsletter__todo">[PLACEHOLDER] Newsletter form: provider not chosen yet.</p>
@@ -22,7 +30,7 @@ const action = import.meta.env.PUBLIC_NEWSLETTER_ACTION as string | undefined;
 </section>
 
 <style>
-  .newsletter { background: var(--green); color: var(--cream); padding: var(--space-xl) var(--gutter); }
+  .newsletter { background: var(--green); color: var(--cream); padding: var(--space-xl) var(--gutter); position: relative; }
   .newsletter__inner { max-width: 40rem; margin-inline: auto; }
   .newsletter h2 { color: var(--cream); font-size: var(--step-2); }
   .newsletter p { margin-top: var(--space-xs); }
@@ -31,5 +39,12 @@ const action = import.meta.env.PUBLIC_NEWSLETTER_ACTION as string | undefined;
   .newsletter__row { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
   .newsletter input { flex: 1 1 14rem; min-width: 0; min-height: 48px; padding: 0 var(--space-s); border: 0; color: var(--ink); background: var(--white); }
   .newsletter button { min-height: 48px; padding: 0 var(--space-l); border: 0; background: var(--gold); color: var(--green); font-weight: 700; cursor: pointer; }
+  .newsletter button:disabled { opacity: 0.6; cursor: wait; }
+  .newsletter__fine { font-size: var(--step--1); color: var(--tan); }
+  .newsletter__fine a { color: var(--cream); }
   .newsletter__todo { border: 2px dashed var(--gold); padding: var(--space-s); }
 </style>
+
+<script>
+  import '../scripts/forms';
+</script>

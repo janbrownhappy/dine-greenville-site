@@ -1,0 +1,6 @@
+<!-- Spam trap: hidden from people and screen readers; bots fill it in. -->
+<div class="hp" aria-hidden="true">
+  <label for={Astro.props.id}>Leave this empty</label>
+  <input id={Astro.props.id} type="text" name="website_url" tabindex="-1" autocomplete="off" />
+</div>
+<style>.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }</style>

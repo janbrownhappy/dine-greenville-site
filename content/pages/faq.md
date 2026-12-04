@@ -1,0 +1,21 @@
+---
+title: "Frequently asked questions"
+label: "FAQ"
+intro: "Quick answers about DINE and VINE greenville."
+seoTitle: "FAQ: DINE | VINE greenville"
+metaDescription: "Answers about DINE and VINE greenville: what the magazines cover, where to find a copy, how to advertise and how to reach the editors."
+faq:
+  - q: "What are DINE and VINE?"
+    a: "DINE-greenville covers dining in Greenville and the Upstate. VINE by DINE-Greenville covers arts and culture: the artists, musicians and entrepreneurs behind the local scene."
+  - q: "When did DINE-greenville start?"
+    a: "The first issue of DINE-greenville was published in July 2025."
+  - q: "Where can I find a printed copy?"
+    a: "See the pickup locations page for businesses around the Upstate that carry the magazine."
+  - q: "Can I read past issues online?"
+    a: "Yes. The magazine page lists every issue with its stories and a link to the full flipbook edition."
+  - q: "How do I advertise?"
+    a: "Visit the advertise page and send an inquiry. We will reply with options for print and online."
+  - q: "How do I suggest a story or contact the editor?"
+    a: "Email info@dine-greenville.info. The editor-in-chief, Jade Cahoon, can be reached at jade@dine-greenville.info."
+status: "draft"
+---

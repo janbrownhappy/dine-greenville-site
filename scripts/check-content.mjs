@@ -27,7 +27,7 @@ const LABELS = {
   facts: 'Key facts', faq: 'Common questions', gallery: 'More photos', disclosure: 'Disclosure',
   body: 'Story text', status: 'Status', sponsor: 'Sponsor', sponsorSlot: 'Sponsor slot', reviewNote: 'Review note',
   name: 'Name', endDate: 'End date', time: 'Time', venue: 'Venue', address: 'Address', story: 'Related story',
-  url: 'Web link', verified: 'Verified', cover: 'Cover image', coverAlt: 'Cover description (alt text)',
+  url: 'Web link', images: 'Photos', intro: 'Intro line', updated: 'Last updated', verified: 'Verified', cover: 'Cover image', coverAlt: 'Cover description (alt text)',
   flipbookUrl: 'Flipbook link', stories: 'Stories in this issue', volume: 'Volume', artwork: 'Ad artwork',
   artworkAlt: 'Ad description (alt text)', website: 'Website', places: 'Places', phone: 'Phone', email: 'Email',
   heroIssue: 'Homepage issue', spotlight: 'Spotlight quote', advertiseBanner: 'Advertise banner',
@@ -196,9 +196,15 @@ for (const f of [...list('content/guides', '.md'), ...list('content/pages', '.md
   if (parseError) { add(errors, f, '', parseError); continue; }
   const published = checkStatus(f, data);
   checkImage(f, 'image', data.image);
+  (data.images || []).forEach((p, n) => checkImage(f, 'images', p?.image));
   checkSeo(f, data);
   if (published) {
     requireFields(f, data, ['title', 'metaDescription']);
+    if (data.image) requireFields(f, data, ['imageAlt', 'imageCredit']);
+    (data.images || []).forEach((p, n) => {
+      if (!p?.alt) add(errors, f, 'images', `photo ${n + 1} needs a description (alt text).`);
+      if (!p?.credit) add(errors, f, 'images', `photo ${n + 1} needs a photo credit.`);
+    });
     if (data.sponsor && !advertiserIds.has(refId(data.sponsor))) add(errors, f, 'sponsor', `points to advertiser "${data.sponsor}", which does not exist.`);
     checkPublishedText(f, data, body);
   }

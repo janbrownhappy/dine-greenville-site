@@ -141,8 +141,13 @@ const pages = defineCollection({
   loader: glob({ pattern: '*.md', base: './content/pages', generateId: fileId }),
   schema: z.object({
     title: z.string(),
+    label: str,
+    intro: str,
     seoTitle: str,
     metaDescription: str,
+    images: z.array(photo).nullish().transform((v) => v ?? []),
+    faq: z.array(question).nullish().transform((v) => v ?? []),
+    updated: str,
     status,
   }),
 });

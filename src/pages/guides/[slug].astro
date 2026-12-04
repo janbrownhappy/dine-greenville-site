@@ -1,0 +1,121 @@
+---
+// Guide template (Best Brunch, Happy Hour, Downtown Dining, Winter Gifts...).
+// Draft guides exist only on the preview site: production skips them, so they never
+// reach navigation or the sitemap. The "Presented by" slot shows only when the chosen
+// advertiser is Published, approved for web placement and booked as a guide sponsor.
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Img from '../../components/Img.astro';
+import Newsletter from '../../components/Newsletter.astro';
+import { isVisible } from '../../lib/content';
+import { formatDate, isRealDate } from '../../lib/dates';
+
+export async function getStaticPaths() {
+  return (await getCollection('guides')).filter(isVisible).map((guide) => ({ params: { slug: guide.id }, props: { guide } }));
+}
+const { guide } = Astro.props;
+const d = guide.data;
+const { Content } = await render(guide);
+
+const ad = d.sponsor ? await getEntry('advertisers', d.sponsor) : undefined;
+const sponsor = ad && isVisible(ad) && ad.data.webPlacementApproved && ad.data.placements.includes('guide-sponsor') ? ad : undefined;
+
+const maps = (p: { name: string; address: string }) =>
+  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${p.name}, ${p.address}`)}`;
+---
+<BaseLayout title={d.seoTitle || d.title} description={d.metaDescription || d.dek || d.title}>
+  <article class="guide">
+    <header class="container guide__head">
+      <p class="label">{d.brand} guide{d.status === 'draft' && <span class="draft-flag">Draft</span>}</p>
+      <h1>{d.title}</h1>
+      {d.dek && <p class="guide__dek">{d.dek}</p>}
+      {sponsor && (
+        <p class="presented">
+          <span>Presented by</span>
+          {sponsor.data.website
+            ? <a href={sponsor.data.website} rel="sponsored noopener" target="_blank" data-analytics="sponsor-click" data-sponsor={sponsor.data.name}>{sponsor.data.name}<span class="visually-hidden"> (opens in a new tab)</span></a>
+            : <strong>{sponsor.data.name}</strong>}
+        </p>
+      )}
+      {isRealDate(d.updated) && <p class="guide__updated">Updated {formatDate(d.updated)}</p>}
+    </header>
+
+    {d.image && (
+      <figure class="container guide__lead">
+        <Img src={d.image} alt={d.imageAlt} priority sizes="(min-width: 75rem) 1200px, 100vw" widths={[480, 800, 1200, 1600]} />
+        {d.imageCredit && <figcaption class="credit">Photo: {d.imageCredit}</figcaption>}
+      </figure>
+    )}
+
+    <div class="container guide__body">
+      {d.shortAnswer && (
+        <aside class="answer" aria-label="Quick answer">
+          <p class="label">The short answer</p>
+          <p>{d.shortAnswer}</p>
+        </aside>
+      )}
+
+      <div class="prose"><Content /></div>
+
+      {d.places.length > 0 && (
+        <ol class="places" role="list">
+          {d.places.map((p, n) => (
+            <li class="place">
+              <p class="place__n" aria-hidden="true">{n + 1}</p>
+              <div>
+                <h2>{p.name}</h2>
+                {p.neighborhood && <p class="place__where">{p.neighborhood}</p>}
+                {p.description && <p>{p.description}</p>}
+                <p class="place__links">
+                  {p.address && <a href={maps(p)} target="_blank" rel="noopener">{p.address}<span class="visually-hidden"> (Google Maps, opens in a new tab)</span></a>}
+                  {p.url && <a href={p.url} target="_blank" rel="noopener">Website<span class="visually-hidden"> for {p.name} (opens in a new tab)</span></a>}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+
+      {d.faq.length > 0 && (
+        <section class="faq" aria-labelledby="questions">
+          <h2 id="questions">Common questions</h2>
+          {d.faq.map((f) => (<div class="faq__item"><h3>{f.q}</h3><p>{f.a}</p></div>))}
+        </section>
+      )}
+
+      {sponsor && <p class="disclosure">This guide is presented by {sponsor.data.name}. Our editors chose every place on the list.</p>}
+    </div>
+  </article>
+  <Newsletter />
+</BaseLayout>
+
+<style>
+  .guide__head { padding-block: var(--space-xl) var(--space-l); }
+  .guide__head h1 { margin-top: var(--space-xs); }
+  .guide__dek { margin-top: var(--space-s); font-size: var(--step-1); color: var(--text-muted); max-width: 44ch; }
+  .guide__updated { margin-top: var(--space-xs); font-size: var(--step--1); color: var(--text-muted); }
+  .presented { margin-top: var(--space-m); display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); padding: var(--space-2xs) var(--space-s); border: 1px solid var(--gold); background: var(--white); }
+  .presented span { font-size: var(--label); letter-spacing: 0.15em; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+  .presented a { display: inline-flex; align-items: center; min-height: var(--tap); font-weight: 700; }
+  .guide__lead { margin-bottom: var(--space-xl); }
+  .guide__lead :global(img) { width: 100%; max-height: 70vh; object-fit: cover; }
+  .credit { margin-top: var(--space-2xs); font-size: var(--step--1); color: var(--text-muted); }
+  .guide__body { max-width: calc(46rem + 2 * var(--gutter)); padding-bottom: var(--space-2xl); }
+  .guide__body > * + * { margin-top: var(--space-l); }
+  .answer { padding: var(--space-m); background: var(--tan); border-left: 4px solid var(--burgundy); }
+  .answer p:not(.label) { margin-top: var(--space-2xs); font-size: var(--step-1); line-height: 1.5; }
+  .places { list-style: none; padding: 0; }
+  .place { display: grid; grid-template-columns: 3rem 1fr; gap: var(--space-s); padding-block: var(--space-l); border-top: 1px solid var(--rule); }
+  .place__n { font-family: var(--font-display); font-size: var(--step-3); line-height: 1; color: var(--burgundy); }
+  .place h2 { font-size: var(--step-2); }
+  .place p { margin-top: var(--space-2xs); }
+  .place__where { font-size: var(--step--1); font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+  .place__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-m); }
+  .place__links a { display: inline-flex; align-items: center; min-height: var(--tap); }
+  .faq h2 { font-size: var(--step-2); }
+  .faq__item { margin-top: var(--space-m); }
+  .faq__item h3 { font-size: var(--step-1); }
+  .faq__item p { margin-top: var(--space-2xs); }
+  .disclosure { padding: var(--space-s) var(--space-m); border: 1px solid var(--rule); background: var(--white); font-size: var(--step--1); color: var(--text-muted); }
+  .draft-flag { margin-left: var(--space-xs); background: var(--gold); color: var(--green); padding: 0 var(--space-xs); }
+</style>

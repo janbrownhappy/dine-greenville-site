@@ -1,0 +1,11 @@
+---
+// Optional Cloudflare Turnstile challenge (free, no cookies, no puzzles for most people).
+// Turned on only when PUBLIC_TURNSTILE_SITE_KEY is set; the provider must then verify the token.
+const key = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
+---
+{key && (
+  <>
+    <div class="cf-turnstile" data-sitekey={key} data-theme="light"></div>
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  </>
+)}

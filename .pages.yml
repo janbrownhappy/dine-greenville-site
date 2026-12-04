@@ -550,6 +550,28 @@ content:
         fields:
           - { name: title, label: Title, type: string, required: true }
           - { name: status, component: status }
+          - { name: label, label: Small label above the title, type: string, description: 'e.g. "About" or "FAQ".' }
+          - { name: intro, label: Intro line, type: text, description: One or two sentences under the title. }
+          - name: images
+            label: Photos
+            type: object
+            description: The first photo shows at the top of the page; the rest after the text.
+            list:
+              collapsible: { collapsed: true, summary: '{alt}' }
+            fields:
+              - { name: image, label: Photo, type: image, required: true, options: { path: images/uploads } }
+              - { name: alt, label: Photo description (alt text), type: string, required: true }
+              - { name: credit, label: Photo credit, type: string, required: true }
+          - name: faq
+            label: Questions and answers
+            type: object
+            description: Used on the FAQ page. Shown as tap-to-open questions after the page text.
+            list:
+              collapsible: { collapsed: true, summary: '{q}' }
+            fields:
+              - { name: q, label: Question, type: string, required: true }
+              - { name: a, label: Answer, type: text, required: true }
+          - { name: updated, label: Last updated, type: date, description: Shown at the bottom of the page. Use for Privacy and Terms. }
           - { name: seoTitle, component: seoTitle }
           - { name: metaDescription, component: metaDescription }
           - { name: body, label: Page text, type: rich-text, options: { media: false } }

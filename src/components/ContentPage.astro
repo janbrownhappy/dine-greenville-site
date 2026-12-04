@@ -1,0 +1,79 @@
+---
+// Shared template for site pages (About, FAQ, Contact, Advertise, Privacy, Terms).
+// Text comes from content/pages/<name>.md; anything page-specific goes in the default slot.
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Img from './Img.astro';
+import { formatDate, isRealDate } from '../lib/dates';
+
+interface Props { page: CollectionEntry<'pages'> }
+const { page } = Astro.props;
+const d = page.data;
+const { Content } = await render(page);
+const [lead, ...more] = d.images;
+---
+<BaseLayout title={d.seoTitle || d.title} description={d.metaDescription || d.intro || d.title}>
+  <article class="cpage">
+    <header class="container cpage__head">
+      {d.label && <p class="label">{d.label}{d.status === 'draft' && <span class="draft-flag">Draft</span>}</p>}
+      <h1>{d.title}</h1>
+      {d.intro && <p class="cpage__intro">{d.intro}</p>}
+    </header>
+
+    {lead && (
+      <figure class="container cpage__lead">
+        <Img src={lead.image} alt={lead.alt} priority sizes="(min-width: 75rem) 1200px, 100vw" widths={[480, 800, 1200, 1600]} />
+        {lead.credit && <figcaption class="credit">Photo: {lead.credit}</figcaption>}
+      </figure>
+    )}
+
+    <div class="container cpage__body">
+      <div class="prose"><Content /></div>
+
+      <slot />
+
+      {d.faq.length > 0 && (
+        <div class="cpage__faq">
+          {d.faq.map((f) => (
+            <details class="qa">
+              <summary><h2>{f.q}</h2></summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      )}
+
+      {more.map((p) => (
+        <figure class="cpage__more">
+          <Img src={p.image} alt={p.alt} sizes="(min-width: 48rem) 720px, 92vw" widths={[480, 720, 1080]} />
+          {p.credit && <figcaption class="credit">Photo: {p.credit}</figcaption>}
+        </figure>
+      ))}
+
+      {isRealDate(d.updated) && <p class="cpage__updated">Last updated {formatDate(d.updated)}</p>}
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .cpage__head { padding-block: var(--space-xl) var(--space-l); }
+  .cpage__head h1 { margin-top: var(--space-xs); max-width: 22ch; }
+  .cpage__intro { margin-top: var(--space-s); font-size: var(--step-1); line-height: 1.45; color: var(--text-muted); max-width: 44ch; }
+  .cpage__lead { margin-bottom: var(--space-xl); }
+  .cpage__lead :global(img) { width: 100%; max-height: 70vh; object-fit: cover; }
+  .cpage__body { max-width: calc(46rem + 2 * var(--gutter)); padding-bottom: var(--space-2xl); }
+  .cpage__more { margin-top: var(--space-xl); }
+  .cpage__more :global(img) { width: auto; max-width: 100%; }
+  .credit { margin-top: var(--space-2xs); font-size: var(--step--1); color: var(--text-muted); }
+  .cpage__updated { margin-top: var(--space-xl); font-size: var(--step--1); color: var(--text-muted); }
+  .draft-flag { margin-left: var(--space-xs); font-size: var(--label); background: var(--gold); color: var(--green); padding: 0 var(--space-xs); letter-spacing: 0.1em; }
+
+  .cpage__faq { margin-top: var(--space-l); border-top: 1px solid var(--rule); }
+  .qa { border-bottom: 1px solid var(--rule); }
+  .qa summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-s); min-height: var(--tap); padding-block: var(--space-s); cursor: pointer; list-style: none; }
+  .qa summary::-webkit-details-marker { display: none; }
+  .qa summary::after { content: '+'; font-size: var(--step-2); line-height: 1; color: var(--burgundy); flex: none; }
+  .qa[open] summary::after { content: '\2212'; }
+  .qa h2 { font-size: var(--step-1); line-height: 1.3; }
+  .qa p { padding-bottom: var(--space-m); max-width: 60ch; }
+</style>
