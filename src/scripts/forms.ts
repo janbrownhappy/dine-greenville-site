@@ -27,8 +27,14 @@ for (const form of document.querySelectorAll<HTMLFormElement>('form[data-form]')
     button?.setAttribute('disabled', '');
     show('busy', 'Sending…');
     try {
-      const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(String(res.status));
+      if (form.dataset.mode === 'no-cors') {
+        // The provider (Jotform) does not let the page read its reply. A network failure
+        // still throws; otherwise the submission was delivered.
+        await fetch(form.action, { method: 'POST', body: data, mode: 'no-cors' });
+      } else {
+        const res = await fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } });
+        if (!res.ok) throw new Error(String(res.status));
+      }
       show('ok', okText);
       form.reset();
       track(form.dataset.form === 'newsletter' ? 'Newsletter signup' : 'Advertiser inquiry');

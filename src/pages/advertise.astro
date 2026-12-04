@@ -4,12 +4,15 @@ import ContentPage from '../components/ContentPage.astro';
 import Honeypot from '../components/Honeypot.astro';
 import FormStatus from '../components/FormStatus.astro';
 import Turnstile from '../components/Turnstile.astro';
+import ProviderFields from '../components/ProviderFields.astro';
+import { formSettings } from '../lib/forms';
 import { isVisible } from '../lib/content';
 import { site } from '../site';
 
 const page = await getEntry('pages', 'advertise');
 if (!page || !isVisible(page)) return new Response(null, { status: 404 });
-const action = import.meta.env.PUBLIC_ADVERTISE_ACTION as string | undefined;
+const f = formSettings('ADVERTISE');
+const action = f.action;
 const interests = ['Print ad', 'Website placement', 'Sponsored story', 'Guide sponsorship', 'Presenting an issue', 'Not sure yet'];
 ---
 <ContentPage page={page}>
@@ -17,45 +20,45 @@ const interests = ['Print ad', 'Website placement', 'Sponsored story', 'Guide sp
     <h2 id="inquiry-title">Advertising inquiry</h2>
     <p class="inquiry__lead">We reply within a few business days. Fields marked <span class="req">*</span> are required.</p>
     {action ? (
-      <form method="post" action={action} data-form="advertise"
+      <form method="post" action={action} data-form="advertise" data-mode={f.mode}
         data-success="Thank you. We received your inquiry and will be in touch soon."
         data-error={`Sorry, that did not go through. Please try again, or email ${site.email}.`}>
-        <input type="hidden" name="_subject" value="Advertising inquiry from the website" />
-        <input type="hidden" name="form" value="advertise" />
+        {!f.jotformId && <input type="hidden" name="_subject" value="Advertising inquiry from the website" />}
+        <ProviderFields jotformId={f.jotformId} />
         <div class="field">
           <label for="ad-name">Your name <span class="req" aria-hidden="true">*</span></label>
-          <input id="ad-name" name="name" type="text" autocomplete="name" required />
+          <input id="ad-name" name={f.name('name')} type="text" autocomplete="name" required />
         </div>
         <div class="field">
           <label for="ad-business">Business name <span class="req" aria-hidden="true">*</span></label>
-          <input id="ad-business" name="business" type="text" autocomplete="organization" required />
+          <input id="ad-business" name={f.name('business')} type="text" autocomplete="organization" required />
         </div>
         <div class="field">
           <label for="ad-email">Email <span class="req" aria-hidden="true">*</span></label>
-          <input id="ad-email" name="email" type="email" autocomplete="email" required />
+          <input id="ad-email" name={f.name('email')} type="email" autocomplete="email" required />
         </div>
         <div class="field">
           <label for="ad-phone">Phone</label>
-          <input id="ad-phone" name="phone" type="tel" autocomplete="tel" />
+          <input id="ad-phone" name={f.name('phone')} type="tel" autocomplete="tel" />
         </div>
         <div class="field">
           <label for="ad-website">Business website</label>
-          <input id="ad-website" name="business_website" type="url" inputmode="url" placeholder="https://" />
+          <input id="ad-website" name={f.name('business_website')} type="url" inputmode="url" placeholder="https://" />
         </div>
         <fieldset>
           <legend>What are you interested in?</legend>
           <div class="checks">
             {interests.map((i, n) => (
-              <label for={`ad-int-${n}`}><input id={`ad-int-${n}`} type="checkbox" name="interest" value={i} /> {i}</label>
+              <label for={`ad-int-${n}`}><input id={`ad-int-${n}`} type="checkbox" name={f.name('interest')} value={i} /> {i}</label>
             ))}
           </div>
         </fieldset>
         <div class="field">
           <label for="ad-message">Tell us about your business and goals</label>
-          <textarea id="ad-message" name="message" rows="5"></textarea>
+          <textarea id="ad-message" name={f.name('message')} rows="5"></textarea>
         </div>
         <Honeypot id="ad-hp" />
-        <Turnstile />
+        {f.turnstile && <Turnstile />}
         <p class="inquiry__actions"><button class="btn btn--burgundy" type="submit">Send inquiry</button></p>
         <FormStatus />
         <p class="inquiry__fine">We use your details only to reply to this inquiry. See our <a href="/privacy">privacy policy</a>.</p>

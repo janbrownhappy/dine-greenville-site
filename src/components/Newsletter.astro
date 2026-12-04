@@ -1,25 +1,29 @@
 ---
-// Newsletter signup. The provider is set by PUBLIC_NEWSLETTER_ACTION (the form's POST URL).
+// Newsletter signup. The provider is set by PUBLIC_NEWSLETTER_ACTION (see src/lib/forms.ts).
 // Until one is chosen, the preview shows a placeholder and the production build stops.
 import Honeypot from './Honeypot.astro';
 import FormStatus from './FormStatus.astro';
 import Turnstile from './Turnstile.astro';
-const action = import.meta.env.PUBLIC_NEWSLETTER_ACTION as string | undefined;
+import ProviderFields from './ProviderFields.astro';
+import { formSettings } from '../lib/forms';
+const f = formSettings('NEWSLETTER');
+const action = f.action;
 ---
 <section class="newsletter on-dark" aria-labelledby="newsletter-title">
   <div class="newsletter__inner">
     <h2 id="newsletter-title">Get the week's best of Greenville</h2>
     <p>Local dining, arts and events in your inbox.</p>
     {action ? (
-      <form method="post" action={action} class="newsletter__form" data-form="newsletter"
+      <form method="post" action={action} class="newsletter__form" data-form="newsletter" data-mode={f.mode}
         data-success="Thanks for signing up. Check your inbox to confirm.">
         <label for="newsletter-email">Email address</label>
         <div class="newsletter__row">
-          <input id="newsletter-email" name="email" type="email" autocomplete="email" required />
+          <input id="newsletter-email" name={f.name('email')} type="email" autocomplete="email" required />
           <button type="submit">Subscribe</button>
         </div>
         <Honeypot id="newsletter-hp" />
-        <Turnstile />
+        <ProviderFields jotformId={f.jotformId} />
+        {f.turnstile && <Turnstile />}
         <FormStatus />
         <p class="newsletter__fine">We send it about once a week. Unsubscribe any time. <a href="/privacy">Privacy</a></p>
       </form>

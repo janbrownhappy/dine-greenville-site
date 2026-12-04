@@ -39,10 +39,10 @@ See `.env.example`. All are public build settings (no secrets) and are set in Cl
 | Variable | What it does |
 | --- | --- |
 | `PUBLIC_SITE_ENV` | `preview` shows drafts, flags placeholders and adds noindex. Empty for production. |
-| `PUBLIC_NEWSLETTER_ACTION` | POST URL for the newsletter form. Empty = placeholder (preview only). |
-| `PUBLIC_ADVERTISE_ACTION` | POST URL for the advertising inquiry form. |
+| `PUBLIC_NEWSLETTER_ACTION`, `PUBLIC_NEWSLETTER_FIELDS` | Jotform submit URL and field-name map for the newsletter form. Empty = placeholder (preview only). |
+| `PUBLIC_ADVERTISE_ACTION`, `PUBLIC_ADVERTISE_FIELDS` | Same for the advertising inquiry form. |
 | `PUBLIC_TURNSTILE_SITE_KEY` | Optional Cloudflare Turnstile spam check on both forms. |
-| `PUBLIC_ANALYTICS_PROVIDER`, `_SRC`, `_SITE_ID` | Plausible, Umami or Rybbit. Never loads on preview. |
+| `PUBLIC_ANALYTICS_PROVIDER`, `_SRC`, `_SITE_ID` | `rybbit` plus the Rybbit site ID. Never loads on preview. |
 | `PUBLIC_GSC_VERIFICATION` | Google Search Console verification meta tag. |
 
 Forms work without JavaScript (normal POST). With JavaScript they submit in place and show a success or error message. Spam protection: hidden honeypot field, a 3-second minimum fill time, and optional Turnstile.

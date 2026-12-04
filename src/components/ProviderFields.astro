@@ -1,0 +1,11 @@
+---
+// Hidden fields some providers need. Jotform: formID plus its simple spam-check field.
+interface Props { jotformId?: string }
+const { jotformId } = Astro.props;
+---
+{jotformId && (
+  <>
+    <input type="hidden" name="formID" value={jotformId} />
+    <input type="hidden" name="simple_spc" value={`${jotformId}-${jotformId}`} />
+  </>
+)}
