@@ -7,8 +7,8 @@ Status as of 2026-12-04.
 ## Decisions needed from you
 
 - [x] **Jotform:** the site posts to your existing newsletter and Advertising Inquiry forms (`.env.production`).
-- [ ] **Jotform thank-you page:** in each form's Settings → Thank You Page, redirect to the site (for visitors without JavaScript).
-- [ ] **Advertise form:** the "Budget Range" choices from your Jotform form now show on /advertise. OK to show them publicly?
+- [x] **Jotform thank-you page:** in each form's Settings → Thank You Page, redirect to the site (for visitors without JavaScript).
+- [x] **Advertise form:** the website does not ask for a budget. The Jotform "Budget Range" question is optional (changed 2026-12-04) and must stay that way.
 - [ ] **Test entry:** after the preview is live, submit each form once and check the entry in Jotform.
 - [ ] **Rybbit:** site ID for `PUBLIC_ANALYTICS_SITE_ID`.
 - [ ] **Google Search Console:** verification code for `PUBLIC_GSC_VERIFICATION`.

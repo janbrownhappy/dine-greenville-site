@@ -13,10 +13,9 @@ const page = await getEntry('pages', 'advertise');
 if (!page || !isVisible(page)) return new Response(null, { status: 404 });
 const f = formSettings('ADVERTISE');
 const action = f.action;
-// Options match the "Interested In" and "Budget Range" dropdowns on the Jotform inquiry form.
-// Change them in both places together.
+// Options match the "Interested In" dropdown on the Jotform inquiry form. Change both together.
+// The Jotform form's "Budget Range" question is not shown on the website (keep it optional in Jotform).
 const interests = ['Social Media Ads', 'Print Ads', 'Event Sponsorship', 'Other'];
-const budgets = ['Under $500', '$500–$1,000', '$1,000–$5,000', '$5,000+'];
 ---
 <ContentPage page={page}>
   <section class="inquiry" aria-labelledby="inquiry-title">
@@ -55,13 +54,6 @@ const budgets = ['Under $500', '$500–$1,000', '$1,000–$5,000', '$5,000+'];
           <select id="ad-interest" name={f.name('interest')} required>
             <option value="">Choose one</option>
             {interests.map((i) => <option value={i}>{i}</option>)}
-          </select>
-        </div>
-        <div class="field">
-          <label for="ad-budget">Budget range <span class="req" aria-hidden="true">*</span></label>
-          <select id="ad-budget" name={f.name('budget')} required>
-            <option value="">Choose one</option>
-            {budgets.map((b) => <option value={b}>{b}</option>)}
           </select>
         </div>
         <div class="field">
