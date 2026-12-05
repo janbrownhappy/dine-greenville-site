@@ -1,6 +1,6 @@
 # dine-greenville-site
 
-New website for DINE | VINE greenville (www.dine-greenville.info). Astro, static output, hosted on Cloudflare Pages.
+New website for DINE | VINE greenville (www.dine-greenville.info). Astro, static output, hosted on Cloudflare Workers (static assets). See docs/DEPLOY.md.
 
 ## Run it locally
 Requires Node 22.23.4 or newer (see `.nvmrc`).
@@ -34,7 +34,7 @@ Checks every required width (360 to 1920, plus phone landscape) for horizontal o
 
 ## Environment variables
 
-See `.env.example`. All are public build settings (no secrets) and are set in Cloudflare Pages per environment.
+See `.env.example`. All are public build settings (no secrets) and live in `.env.production` (a Cloudflare build variable with the same name overrides it).
 
 | Variable | What it does |
 | --- | --- |

@@ -1,0 +1,25 @@
+// Cloudflare Workers configuration. Two Workers build from this repository:
+//   dine-greenville-preview  (deploy command: npx wrangler deploy --env preview)
+//   dine-greenville          (deploy command: npx wrangler deploy) - the live site, at launch only
+// Build commands, branches and deploy hooks are set in the Cloudflare dashboard (see docs/DEPLOY.md).
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "dine-greenville",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  // Per-version test addresses are off: they would bypass the Cloudflare Access lock.
+  "preview_urls": false,
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "env": {
+    "preview": {
+      "workers_dev": true,
+      "preview_urls": false
+    }
+  }
+}

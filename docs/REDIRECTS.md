@@ -2,7 +2,7 @@
 
 Crawled 2026-12-04 from the live sitemap (`/sitemap.xml`, 25 URLs) and the blog page (7 posts).
 Path redirects live in `public/_redirects`. Old blog links use `?blogPost=...`, which
-`_redirects` cannot match, so `functions/blog.js` (a Cloudflare Pages Function) handles `/blog`.
+`_redirects` cannot match, so `worker/index.js` (the site's Cloudflare Worker) handles `/blog`.
 
 | Old URL | New URL | Note |
 | --- | --- | --- |

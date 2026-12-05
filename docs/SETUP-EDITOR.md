@@ -26,7 +26,7 @@ On the free plan, invited editors can create, edit and delete anything in the ed
 - `.github/workflows/content-check.yml` runs after every save. If a save would publish a placeholder or break the build, it opens a GitHub issue titled **"Website not updated: content needs a fix"**, assigned to you. GitHub emails it to you, listing the file and field.
 - To send it to someone else's GitHub account, add a repository variable `SITE_MANAGER_GITHUB` (**Settings → Secrets and variables → Actions → Variables**).
 - Make sure GitHub notifications for **Issues → Assigned** are on: **github.com/settings/notifications**.
-- Cloudflare Pages also keeps the last good version live when a build fails. Turn on **Notifications → Pages → Deployment failure** emails in Cloudflare as a second alert.
+- Cloudflare also keeps the last good version live when a build fails. Turn on a build-failure notification in Cloudflare (Notifications) as a second alert.
 
 ## Change a published web address
 Story file names are the web addresses (`content/posts/<name>.md` → `/stories/<name>`). Renaming is switched off in the editor. To change one: rename the file in GitHub, then add a line to `public/_redirects`:

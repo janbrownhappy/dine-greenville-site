@@ -1,6 +1,6 @@
 # 301 map from the old Lovable site (crawled 2026-12-04) to the new site.
-# Cloudflare Pages reads this file. Old blog post links use ?blogPost=..., which this
-# file cannot match; functions/blog.js handles /blog and its query strings.
+# Cloudflare Workers static assets reads this file. Old blog post links use ?blogPost=..., which
+# this file cannot match; worker/index.js handles /blog and its query strings.
 # The bare domain (dine-greenville.info -> www) is a Cloudflare redirect rule, not this file.
 
 /chefs                 /dine               301
