@@ -87,5 +87,8 @@ Lib Ramos's inline photo is 152px wide. The default social share image (`public/
 ## Not yet done
 
 - [ ] **Editor test**: invite a second email in Pages CMS, add a story and an event as that editor, preview, publish. Needs the preview site live first (`docs/DEPLOY.md` step 1) and your Pages CMS account.
-- [ ] Lighthouse on the real preview URL once it is deployed (numbers above are from a local server).
+- [x] Preview site deployed: https://dine-greenville-preview.dine-greenville-6e9.workers.dev (locked with Cloudflare Access, checked 2026-12-05).
+- [ ] Add an `Editors` Access policy with each editor's email (see `docs/DEPLOY.md` step 1.4).
+- [ ] Daily deploy hook saved as GitHub secret `CF_DEPLOY_HOOK_PREVIEW`.
+- [ ] Lighthouse on the real preview URL (numbers above are from a local server).
 - [ ] Confirm the Pages CMS configuration loads without errors (Pages CMS → the repository → Configuration).

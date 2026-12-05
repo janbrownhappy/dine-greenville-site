@@ -39,11 +39,16 @@ The free Workers plan covers this site; Cloudflare Access is free for up to 50 p
 3. **Deploy.** The first build takes 3–4 minutes (it converts every photo to AVIF and WebP).
    The address is shown on the Worker's page, in the form
    `dine-greenville-preview.<your-account>.workers.dev`.
-4. Lock it: open the Worker → **Access** tab → **Protect this Worker behind Access**.
-   - Protect: **previews and production**.
-   - Who can sign in: **Emails** → your address and each editor's address.
-   - If asked, pick a Zero Trust team name and the **Free** plan.
-   Then open the address in a private window: it should ask for your email and send a code.
+4. Lock it. The first time, Cloudflare asks you to **Set up Zero Trust** (Free plan; team name
+   `spring-wood-9192`, already done). Then open the Worker → **Access** tab →
+   **Protect this Worker behind Access**:
+   - Scope: **All traffic** (not "Previews only", which leaves the main address public).
+   - Authentication policy: **Cloudflare account** lets in only members of your Cloudflare account.
+     For editors without a Cloudflare login, create a policy in Zero Trust → **Access controls** →
+     **Policies** → Add a policy: name `Editors`, action **Allow**, Include → **Emails** (each
+     editor's address). Then on the Worker's Access tab, search for `Editors` and add it.
+   - **Apply Access.** Opening the address in a private window should show "Sign in ・ Cloudflare Access".
+   On the Worker's **Domains** tab, the **Preview** URL row can be switched off; it is not needed.
 5. Worker → **Settings** → **Builds** → **Deploy Hooks** → name `daily`, branch
    `claude/blissful-hopper-e7hb76` → **Create**. Copy the URL into GitHub: repository
    **Settings** → **Secrets and variables** → **Actions** → new secret `CF_DEPLOY_HOOK_PREVIEW`.
