@@ -32,6 +32,10 @@ The free Workers plan covers this site; Cloudflare Access is free for up to 50 p
 
    No variables are needed: the Node version comes from `.nvmrc`, and the form and analytics
    settings from `.env.production`. The build command turns on preview mode.
+   The setup screen has no branch setting, so the first build runs on `main` and fails (nothing is
+   published). Then open the Worker → **Settings** → **Builds**: set **Production branch** to
+   `claude/blissful-hopper-e7hb76`, and if **API token** says "unavailable", choose
+   **Create new token** (name `dine-greenville-builds`). Save, then push or retry a build.
 3. **Deploy.** The first build takes 3–4 minutes (it converts every photo to AVIF and WebP).
    The address is shown on the Worker's page, in the form
    `dine-greenville-preview.<your-account>.workers.dev`.
